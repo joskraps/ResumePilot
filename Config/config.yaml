@@ -167,9 +167,6 @@ skills:
       - Micronaut
       - Oracle JET
       - Oracle Redwood
-      - Project Reactor
-      - Netty
-      - Jackson
       - Redux
       - Entity Framework Core
       - ASP.NET Web Forms
@@ -180,7 +177,6 @@ skills:
       - Microsoft SQL Server (MSSQL)
       - MySQL
       - ORM development
-      - Database schema management
       - SQL Server profiling
   - name: "Software Development Skills"
     keywords:
@@ -240,9 +236,6 @@ skills:
       - OWASP ZAP
       - Vulnerability remediation
       - Secure logging
-      - Service identity isolation
-      - Request signing
-      - Release security hardening
   - name: "Leadership"
     keywords:
       - Technical leadership
