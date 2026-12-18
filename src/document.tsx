@@ -157,9 +157,14 @@ export function Document({ config, kind, production }: {
           {hasLetter && <a href={isResume ? "./cover-letter/" : "./"} aria-current={!isResume ? "page" : undefined}>Cover letter</a>}
         </nav>
         <div className="actions">
+          {isResume && (
+            <div className="layout-control" role="group" aria-label="Resume layout" data-layout-control hidden>
+              <Button variant="outline" size="sm" data-layout="visual" aria-controls="resume-document" aria-pressed="true">Two-column</Button>
+              <Button variant="outline" size="sm" data-layout="ats" aria-controls="resume-document" aria-pressed="false">ATS layout</Button>
+            </div>
+          )}
           {production && isResume && (
             <>
-              <a className={buttonVariants({ variant: "outline" })} href="./resume.pdf" target="_blank" rel="noopener">View ATS</a>
               <a className={buttonVariants({ variant: "outline" })} href="./resume.pdf" download>ATS PDF</a>
             </>
           )}
@@ -167,7 +172,7 @@ export function Document({ config, kind, production }: {
           <Button variant="outline" data-print hidden>{isResume ? "Print ATS PDF" : "Print / Save PDF"}</Button>
         </div>
       </header>
-      <main className={isResume ? "document resume-document" : "document letter-document"} aria-label={isResume ? "Resume" : "Cover letter"}>
+      <main id={isResume ? "resume-document" : undefined} className={isResume ? "document resume-document" : "document letter-document"} aria-label={isResume ? "Resume" : "Cover letter"}>
         {isResume ? <Resume config={config} /> : <Letter config={config} letter={config.coverLetter!} />}
       </main>
     </>

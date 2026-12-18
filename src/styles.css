@@ -235,3 +235,55 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
   body:not(.column-print) .resume-document .resume-sidebar .entry h3::after { content: " | "; }
   body:not(.column-print) .resume-document .resume-sidebar .entry > p:not(.meta) { margin-top: 0.1rem; }
 }
+.layout-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  border: 1px solid #d0d5db;
+  border-radius: 0.5rem;
+  padding: 0.15rem;
+  background: #fff;
+}
+.layout-control button { border-color: transparent; transition: none; }
+.layout-control button[aria-pressed="true"] {
+  background: #dce8f1;
+  color: #214f75;
+  font-weight: 700;
+}
+
+/* Match the ATS document's linear reading order in the browser. */
+@media screen {
+  .resume-document.ats-view {
+    max-width: 8.5in;
+    min-height: 11in;
+    padding: 0.65in 0.5in;
+    line-height: 1.35;
+    font-size: 0.94rem;
+  }
+  .ats-view .identity { margin-bottom: 0.8rem; }
+  .ats-view .identity h1 { font-size: 2rem; font-weight: 700; }
+  .ats-view .identity .title { font-size: 1.15rem; font-weight: 700; }
+  .ats-view .resume-intro, .ats-view .resume-columns { display: block; }
+  .ats-view .resume-intro { margin-bottom: 0.85rem; }
+  .ats-view .resume-intro .contact {
+    flex-direction: row;
+    align-items: baseline;
+    margin: 0 0 0.8rem;
+    padding: 0;
+    gap: 0.2rem 0.8rem;
+  }
+  .ats-view .resume-sidebar { border: 0; padding: 0; margin-top: 1.1rem; }
+  .ats-view .resume-section { margin-top: 1rem; }
+  .ats-view .resume-sidebar .resume-section:first-child,
+  .ats-view .resume-intro .resume-section { margin-top: 0; }
+  .ats-view .skills { gap: 0.4rem; }
+  .ats-view .skill-group :is(h3, p) { display: inline; font-size: inherit; }
+  .ats-view .skill-group h3::after { content: ": "; }
+  .ats-view .resume-sidebar .entry :is(h3, .meta) { display: inline; }
+  .ats-view .resume-sidebar .entry h3::after { content: " | "; }
+  .ats-view .resume-sidebar .entry > p:not(.meta) { margin-top: 0.25rem; }
+  .ats-view .entry + .entry { margin-top: 0.6rem; }
+}
+@media screen and (max-width: 640px) {
+  .resume-document.ats-view { padding: 1.35rem 1.1rem; }
+}

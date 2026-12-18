@@ -62,7 +62,7 @@ The letter author comes from the shared profile. A complete, authored letter is 
 
 ## 5. Visual and print design
 
-A calm, typographic professional document. The identity block is the strongest focal point. On the visual resume, the name is left aligned and the professional title is right aligned across the top row; contact details are stacked in the left column alongside the Summary. Skills and Work Experience begin together beneath this row. The ATS version retains a linear contact and summary reading order, while the cover letter shares the name and title row. The desktop resume uses a narrow left sidebar for skills, education, certifications, awards and spoken languages, alongside a wider column for summary and work experience. Mobile layouts and the ATS PDF follow a single-column reading order. A separate two-column PDF matches the visual layout.
+A calm, typographic professional document. The identity block is the strongest focal point. On the visual resume, the name is left aligned and the professional title is right aligned across the top row; contact details are stacked in the left column alongside the Summary. Skills and Work Experience begin together beneath this row. The ATS version retains a linear contact and summary reading order, while the cover letter shares the name and title row. The resume toolbar provides a Two-column / ATS layout toggle that switches the on-page layout without navigating or duplicating content; PDF downloads remain separately available. The desktop resume uses a narrow left sidebar for skills, education, certifications, awards and spoken languages, alongside a wider column for summary and work experience. Mobile layouts and the ATS PDF follow a single-column reading order. A separate two-column PDF matches the visual layout.
 
 Design tokens for initial implementation:
 
@@ -132,7 +132,7 @@ ATS compatibility is a design and verification target. Actual processing and ran
 | Template | One reverse-chronological format, with optional sections |
 | Editing | Manual YAML editing, with local development preview |
 | Cover letter | One authored letter in YAML, using shared career identity |
-| PDF export | Native browser print dialog, single-column ATS resume PDF (view and download), visual two-column resume PDF and separate cover-letter PDF |
+| PDF export | Native browser print dialog, single-column ATS resume PDF (download), visual two-column resume PDF and separate cover-letter PDF |
 | Public contact data | Allow the supported contact fields; author reviews values before publishing |
 | Page length | Prefer 1–2 pages for the resume and one for the letter; no content truncation |
 | Targeting | Author edits summary, skills and letter for the intended opportunity; future variant support is outside V1 |
