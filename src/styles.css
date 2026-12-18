@@ -60,6 +60,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
 }
 .resume-document { max-width: 1050px; padding: 3.25rem 3.5rem; }
 .identity { margin-bottom: 1.65rem; }
+.identity-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem 1rem; }
+.resume-document .identity { margin-bottom: 2rem; }
+.resume-document .identity h1 { font-size: 3rem; font-weight: 400; }
+.resume-document .identity .title { font-size: 1.65rem; font-weight: 400; margin: 0; }
 .identity h1 { font-size: 2.2rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; }
 .identity .title { font-size: 1.2rem; color: #214f75; font-weight: 700; margin-top: 0.25rem; }
 .contact { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.9rem; row-gap: 0.2rem; color: #485360; font-size: 0.88rem; margin-top: 0.65rem; }
@@ -135,7 +139,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
   .entry li + li { margin-top: 0.1rem; }
   .entry li:first-child { break-after: avoid; }
   .entry li:last-child { break-before: avoid; }
-  .work-entry > p:not(.meta) { break-after: avoid; }
+  .work-entry > p:not(.meta) { break-after: avoid; break-inside: avoid; }
   p { orphans: 2; widows: 2; }
   .contact a, .entry a, .identity .title, .contact, .entry .meta, .work-meta strong { color: #111; }
   .resume-columns { display: block; }
@@ -159,4 +163,43 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
   .letter-document { page: letter; font-size: 11pt; line-height: 1.35; }
   .letter-document .identity { padding-bottom: 0.65rem; margin-bottom: 0.85rem; }
   .letter .closing { break-inside: avoid; }
+}
+/* The identity spans the page; the summary and contact details share a row. */
+.resume-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.45fr);
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 1.8rem;
+}
+.resume-intro .contact {
+  flex-direction: column;
+  align-items: start;
+  margin-top: 0;
+  row-gap: 0.32rem;
+  padding-right: 1.4rem;
+}
+.resume-intro .contact > * { white-space: normal; }
+.resume-intro .resume-section { margin-top: 0; }
+
+@media screen and (max-width: 640px) {
+  .resume-document .identity h1 { font-size: 2.25rem; }
+  .resume-document .identity .title { font-size: 1.2rem; }
+  .resume-intro { display: block; margin-bottom: 1.2rem; }
+  .resume-intro .contact { flex-direction: row; margin-bottom: 1.2rem; padding-right: 0; }
+}
+
+@media print {
+  .resume-document .identity { margin-bottom: 0.7rem; }
+  .resume-document .identity h1 { font-size: 20pt; font-weight: 700; }
+  .resume-document .identity .title { font-size: 12pt; font-weight: 700; }
+  .resume-intro { display: block; margin-bottom: 0.65rem; }
+  .resume-intro .contact { flex-direction: row; align-items: baseline; margin-bottom: 0.65rem; padding-right: 0; row-gap: 0.15rem; }
+  .column-print .resume-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 2fr);
+    gap: 0.25in;
+    margin-bottom: 0.65rem;
+  }
+  .column-print .resume-intro .contact { flex-direction: column; align-items: start; padding-right: 0.15in; margin: 0; }
 }

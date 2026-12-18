@@ -4,20 +4,28 @@ import { formatDate, formatRange, type CoverLetter, type ResumeConfig } from "./
 
 export type DocumentKind = "resume" | "cover-letter"
 
-function Identity({ config }: { config: ResumeConfig }) {
+function Contact({ config }: { config: ResumeConfig }) {
   const location = [config.city, config.state].filter(Boolean).join(", ")
   return (
-    <header className="identity">
-      <h1>{config.name}</h1>
-      <p className="title">{config.title}</p>
-      <div className="contact">
+    <div className="contact">
         {location && <span>{location}</span>}
         {config.email && <a href={`mailto:${config.email}`}>{config.email}</a>}
         {config.phone && <a href={`tel:${config.phone.replace(/[^+\d]/g, "")}`}>{config.phone}</a>}
         {config.profiles.map(profile => (
           <a key={profile.url} href={profile.url}>{profile.name}{profile.userName ? `: ${profile.userName}` : ""}</a>
         ))}
+    </div>
+  )
+}
+
+function Identity({ config, showContact = true }: { config: ResumeConfig; showContact?: boolean }) {
+  return (
+    <header className="identity">
+      <div className="identity-heading">
+        <h1>{config.name}</h1>
+        <p className="title">{config.title}</p>
       </div>
+      {showContact && <Contact config={config} />}
     </header>
   )
 }
@@ -34,10 +42,13 @@ function Highlight({ text }: { text: string }) {
 function Resume({ config }: { config: ResumeConfig }) {
   return (
     <>
-      <Identity config={config} />
+      <Identity config={config} showContact={false} />
+      <div className="resume-intro">
+        <Contact config={config} />
+        <Section title="Summary"><p>{config.summary}</p></Section>
+      </div>
       <div className="resume-columns">
       <div className="resume-primary">
-      <Section title="Summary"><p>{config.summary}</p></Section>
       {config.work.length > 0 && (
         <Section title="Work Experience">
           {config.work.map((work, index) => (

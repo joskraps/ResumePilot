@@ -62,7 +62,7 @@ The letter author comes from the shared profile. A complete, authored letter is 
 
 ## 5. Visual and print design
 
-A calm, typographic professional document. The identity block is the strongest focal point, with readable hierarchy and compact vertical spacing. The desktop resume uses a narrow left sidebar for skills, education, certifications, awards and spoken languages, alongside a wider column for summary and work experience. Mobile layouts and the ATS PDF follow a single-column reading order. A separate two-column PDF matches the visual layout.
+A calm, typographic professional document. The identity block is the strongest focal point. On the visual resume, the name is left aligned and the professional title is right aligned across the top row; contact details are stacked in the left column alongside the Summary. Skills and Work Experience begin together beneath this row. The ATS version retains a linear contact and summary reading order, while the cover letter shares the name and title row. The desktop resume uses a narrow left sidebar for skills, education, certifications, awards and spoken languages, alongside a wider column for summary and work experience. Mobile layouts and the ATS PDF follow a single-column reading order. A separate two-column PDF matches the visual layout.
 
 Design tokens for initial implementation:
 
