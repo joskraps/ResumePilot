@@ -46,96 +46,98 @@ work:
     startDate: "10/10/2022"
     endDate: ""
     summary: |
-      Lead engineer on our Long Term Care product
+      Engineering lead for Oracle's Long-Term Care product, contributing to the modernization of Rehabilitation Therapy for Oracle's next-generation, AI-driven electronic health record (EHR) platform.
     highlights:
       - |
-        Technical lead for product road mapping and planning
+        Lead Long-Term Care roadmapping, architecture, and engineering delivery; modernize Gen1 Rehabilitation Therapy workflows for Oracle's Gen2 EHR to support future Long-Term Care development.
       - |
-        Manage full life cyle of two current PWA applications: react/typescript/node/MySQL and .NET MVC with react and framework7/.NET API/MSSQL. Both PWAs run on k8s (EKS), configured via terraform, deployed via ArgoCD, and served via helm charts
+        Design and develop full-stack solutions using Preact, TypeScript, Oracle Redwood, Oracle JET, Java 21, Micronaut, and REST APIs on OCI; configure cloud-native CI/CD with OCI Build Service, Docker, Kubernetes, and Helm.
       - |
-        Responsible for infrastructure updates and maintenance (k8s, argoCD, helm,traefik, jenkins)
+        Translate product-owner requirements into technical designs, specifications, and implementation plans using AI-assisted spec-driven development (SDD), including code generation, automated testing, and code review.
       - |
-        Prototype for our mobile PWA refactor using Framework7/React, .NET 7 (c#) web api with entity framework core, MySQL
+        Identify cross-team integration gaps, coordinate technical solutions, and drive changes across dependent engineering teams to deliver features.
       - |
-        Infrastrucure planning for move from AWS to OCI (Oracle cloud)
+        Instrument frontend and backend telemetry, execution-time and performance metrics, error tracking, structured diagnostics, and Grafana monitoring.
       - |
-        Security champion responsible for researching/resolving flagged security vulnerabilities (Prisma, Fortify, OpenSSL, OWASP, Zap). In the first six months, I reduced the number of flagging issues by 1700 (72%) including all critical issues.
+        Strengthen application and release security through secure logging, sensitive-data sanitization, service identity isolation, request signing, automated CI security checks, and regression testing.
       - |
-        Prototype application rebuild using Oracle Redwood/various other internal tools and frameworks
+        Managed two Long-Term Care PWAs across the SDLC using React, TypeScript, Node.js, .NET MVC, Framework7, MySQL, and SQL Server; maintained Amazon EKS with Terraform, Argo CD, Helm, Traefik, and Jenkins.
       - |
-        Fixed bug in legacy application which has been in the wild for 15+ years - this reduced processing time of point of care observations under load by ~97.7% (564 second average down to 13 seconds)
+        Prototyped mobile PWA modernization with Framework7, React, .NET 7 Web API, Entity Framework Core, and MySQL; planned an AWS-to-OCI migration before resources shifted to Gen2 EHR delivery.
+      - |
+        Served as security champion, reducing flagged security vulnerabilities by 72% (1,700 findings) within six months, including resolution of all critical issues.
+      - |
+        Resolved a longstanding production software defect, reducing point-of-care observation processing time under load by 97.7%, from 564 seconds to 13 seconds.
   - company: "Cerner"
     position: "Senior Software Engineer"
     startDate: "08/10/2016"
     endDate: "10/10/2022"
     summary: |
-      Successfully uplifted our legacy kiosk application to a modern and fast PWA which utilized React, Framework7-React, Redux, Typescript, ASP.NET, and MSSQL
+      Modernized a legacy healthcare kiosk application into a high-performance progressive web application using React, Framework7, Redux, TypeScript, ASP.NET, and Microsoft SQL Server.
     highlights:
       - |
-        Mobile PWA development using react/typescript, node api, and MySQL db.
+        Developed mobile progressive web applications using React, TypeScript, Node.js APIs, and MySQL.
       - |
-        Heavy typescript and node development using MySQL
+        Maintained and enhanced legacy ASP.NET applications.
       - |
-        Legacy asp.net application support and patches
+        Implemented New Relic instrumentation for application performance monitoring and user analytics.
       - |
-        New Relic instrumentation for site and user analytics
+        Implemented behavior-driven development (BDD) using Cucumber and Jest.
       - |
-        BDD using cucumber and jest
+        Established coding standards and integrated automated linting into CI/CD pipelines.
       - |
-        Implemented coding standards/linting and integrated in ci/cd pipeline
+        Collaborated with cross-functional product teams to integrate point-of-care applications with Cerner's electronic health record (EHR) ecosystem.
       - |
-        Worked closely with internal product teams to more closely integrate our point of care application with Cerner's EHR ecosystem
+        Mentored junior engineers, interns, and new hires.
       - |
-        Mentored multiple junior interns and new hires
-      - |
-        Maintain internal client support and hosted operations home brewed tools
+        Maintained internal tools supporting client services and hosted operations.
   - company: "Cerner"
     position: "Software Engineer"
     startDate: "2012-03-10"
     endDate: "2016-08-10"
     summary: |
-      Junior engineer primarily focused on sustaining asp.net work
+      Developed and maintained healthcare applications with a focus on legacy system modernization, interoperability, and database performance.
     highlights:
       - |
-        VB.NET/C# development
+        Developed and maintained healthcare applications using VB.NET, C#, and ASP.NET Web Forms.
       - |
-        Legacy application maintenance and patches (ASP.NET web forms)
+        Implemented healthcare interoperability solutions using HL7 ADT and MFN integrations.
       - |
-        Client HL7(adt/mfn) integrations
+        Designed and developed a micro-ORM for .NET and SQL Server, rewriting the data access layer to support millions of daily transactions.
       - |
-        Created micro ORM (.net to MSSQL) and data tier re-write which handles millions of daily transactions
+        Earned Microsoft MCTS SQL Server 2008 Development certification.
       - |
-        Obtained MCTS SQL Server 2008 development certification. Drove standardization and source control of our database schema
+        Drove database schema standardization and source control practices.
   - company: "Cerner"
     position: "Systems Engineer"
     startDate: "2010-05-10"
     endDate: "2012-03-10"
     summary: |
-      Client onboarding and environment maintenance
+      Provided infrastructure engineering, client onboarding, and hosted environment support for healthcare applications.
     highlights:
       - |
-        Creation and maintenance of tools to both automate or streamline hosted operations tasks and client support
+        Developed automation tools to streamline hosted operations and client support activities.
       - |
-        Created command line tools to automatically copy update packages out to all of our servers
+        Created command-line utilities to automate distribution of application update packages across production servers.
       - |
-        Custom XSLT work for vendor integrations
+        Developed custom XSLT transformations for vendor integrations.
       - |
-        Responsible for new client installations including IIS, MSSQL, Windows services, HL7 integrations
+        Managed client installations and configurations involving IIS, SQL Server, Windows Services, and HL7 integrations.
       - |
-        Server provisioning and forecasting
+        Supported server provisioning and infrastructure capacity forecasting.
   - company: "Resource Systems"
     position: "Technical Support Technician"
     startDate: "2009-10-10"
     endDate: "2010-05-10"
     summary: |
-      Escalation point for client care and advanced diagnositcs/debugging of production code
+      Served as an escalation point for advanced technical troubleshooting and production application diagnostics.
     highlights:
       - |
-        On call support for our healthcare point of care application
+        Provided on-call technical support for healthcare point-of-care applications.
       - |
-        Technical troubleshooting of production bugs including ASP.NET debugging and SQL Server profiling
+        Diagnosed production software defects using ASP.NET debugging and SQL Server profiling.
       - |
-        Documented production bugs and reproduction steps prior to development escalation
+        Documented software defects and reproduction steps to facilitate engineering escalation and resolution.
 awards:
   - title: "Cerner Masters recipient"
     date: "2014-11-0"
@@ -150,6 +152,7 @@ skills:
       - C#
       - TypeScript
       - JavaScript
+      - Java
       - SQL
       - VB.NET
       - XSLT
@@ -158,15 +161,20 @@ skills:
       - .NET
       - ASP.NET MVC
       - React
+      - Preact
       - Node.js
       - Framework7
-      - Jest
-      - Cucumber
-      - New Relic
+      - Micronaut
+      - Oracle JET
+      - Oracle Redwood
+      - Project Reactor
+      - Netty
+      - Jackson
       - Redux
       - Entity Framework Core
       - ASP.NET Web Forms
-      - Oracle Redwood
+      - Grafana
+      - New Relic
   - name: "Database Management"
     keywords:
       - Microsoft SQL Server (MSSQL)
@@ -176,18 +184,36 @@ skills:
       - SQL Server profiling
   - name: "Software Development Skills"
     keywords:
+      - Spec-driven development (SDD)
+      - AI-assisted development
       - Progressive web applications (PWA)
       - API development
+      - OpenAPI/Swagger
+      - API contract-first development
       - Software development life cycle (SDLC)
       - Behavior-driven development (BDD)
       - HL7 integrations
+      - Observability
+      - Automated testing
       - Performance optimization
       - Production debugging
       - Application modernization
       - Coding standards
+  - name: "Testing"
+    keywords:
+      - JUnit 5
+      - Mockito
+      - REST Assured
+      - Jest
+      - Preact Testing Library
+      - Cucumber
   - name: "CI/CD & DevOps"
     keywords:
       - CI/CD
+      - Docker
+      - Maven
+      - OCI Build Service
+      - Webpack
       - Terraform
       - Helm
       - Argo CD
@@ -213,6 +239,10 @@ skills:
       - OpenSSL
       - OWASP ZAP
       - Vulnerability remediation
+      - Secure logging
+      - Service identity isolation
+      - Request signing
+      - Release security hardening
   - name: "Leadership"
     keywords:
       - Technical leadership
@@ -229,10 +259,10 @@ coverLetter:
     company: ""
   greeting: "Dear Hiring Manager,"
   paragraphs:
-    - "I am writing to express my interest in a Senior Software Engineer position. With over 17 years of experience in healthcare technology, I bring extensive expertise in full-stack development, cloud-native infrastructure, application modernization, and technical leadership."
-    - "In my current role at Oracle, I serve as a lead engineer for a long-term care product, overseeing the development and maintenance of progressive web applications built with React, TypeScript, Node.js, and .NET. I contribute to product roadmapping, infrastructure modernization, and cloud migration planning while managing production environments that leverage Kubernetes, Terraform, Helm, and Argo CD."
-    - "Throughout my career, I have focused on delivering measurable improvements. At Oracle, I reduced application processing time by 97.7%, from 564 seconds to 13 seconds, and resolved 1,700 flagged security findings within six months, including all critical issues. At Cerner, I modernized legacy applications, developed data access solutions supporting millions of daily transactions, and mentored junior engineers."
-    - "My combination of hands-on engineering, technical leadership, and cross-functional collaboration enables me to deliver scalable, secure, and reliable software that supports business and customer needs."
-    - "I would welcome the opportunity to discuss how my experience and technical expertise could contribute to your engineering team. Thank you for your time and consideration."
+    - "I am writing to express my interest in a Senior Software Engineer position. With over 17 years of experience in healthcare technology, I bring extensive expertise in full-stack development, cloud-native architecture, application modernization, and technical leadership."
+    - "In my current role at Oracle, I serve as the engineering lead for Long-Term Care and contribute to the modernization of Rehabilitation Therapy workflows for Oracle's next-generation, AI-driven electronic health record platform. My responsibilities include technical design, frontend and backend development, and translating product requirements into maintainable solutions using spec-driven development and AI-assisted engineering workflows."
+    - "Throughout my career, I have focused on improving application performance, reliability, security, and observability. My technical background spans React, Preact, TypeScript, Java, .NET, Node.js, relational databases, and cloud-native technologies. I have also worked extensively with automated testing, CI/CD pipelines, and application modernization across the software development lifecycle."
+    - "I value cross-team collaboration, clear technical communication, and mentoring. My experience identifying integration gaps and coordinating solutions across engineering teams enables me to deliver secure, scalable software that supports product and customer needs."
+    - "I would welcome the opportunity to discuss how my experience, technical expertise, and approach to modern software engineering could contribute to your team. Thank you for your time and consideration."
   closing: "Sincerely,"
 
