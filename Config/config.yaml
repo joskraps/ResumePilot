@@ -182,19 +182,13 @@ skills:
     keywords:
       - Spec-driven development (SDD)
       - AI-assisted development
-      - Progressive web applications (PWA)
-      - API development
-      - OpenAPI/Swagger
-      - API contract-first development
-      - Software development life cycle (SDLC)
-      - Behavior-driven development (BDD)
-      - HL7 integrations
-      - Observability
-      - Automated testing
-      - Performance optimization
-      - Production debugging
+      - Technical design and architecture
+      - Full-stack development
+      - API design and development
       - Application modernization
-      - Coding standards
+      - Healthcare interoperability (HL7)
+      - Application observability
+      - SOLID principles
   - name: "Testing"
     keywords:
       - JUnit 5
