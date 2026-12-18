@@ -12,6 +12,10 @@ const address = site.httpServer.address()
 const base = `http://127.0.0.1:${address.port}/ResumePilot/`
 let browser
 
+function normalizeText(text) {
+  return text.replace(/-\s*\r?\n\s*/g, "-").replace(/\s+/g, " ").trim()
+}
+
 try {
   browser = await chromium.launch()
   const page = await browser.newPage({ javaScriptEnabled: false })
@@ -35,6 +39,11 @@ try {
     })
     const expectedText = await page.locator("main h1, main h2, .skill-group h3").allTextContents()
     if (document.columns) await page.locator("body").evaluate(body => body.classList.add("column-print"))
+    const isAts = !document.route && !document.columns
+    const expectedContent = isAts
+      ? await page.locator("main h1, main h2, main h3, main .contact > *, main p, main li")
+          .evaluateAll(elements => elements.map(element => element.innerText.trim()).filter(Boolean))
+      : []
     await page.pdf({ path: document.target, format: "Letter", printBackground: false, tagged: true })
     const parser = new PDFParse({ data: await readFile(document.target) })
     try {
@@ -45,7 +54,15 @@ try {
         if (found === -1) throw new Error(`PDF heading missing or out of order: ${heading}`)
         position = found + heading.length
       }
-      if (result.text.includes("Print / Save PDF") || result.text.includes("Print ATS PDF") || result.text.includes("Download PDF") || result.text.includes("Resume PDF")) {
+      if (isAts) {
+        const normalized = normalizeText(result.text)
+        for (const content of expectedContent) {
+          if (!normalized.includes(normalizeText(content))) {
+            throw new Error(`ATS PDF content missing: ${content}`)
+          }
+        }
+      }
+      if (result.text.includes("View ATS") || result.text.includes("Print / Save PDF") || result.text.includes("Print ATS PDF") || result.text.includes("Download PDF") || result.text.includes("Resume PDF")) {
         throw new Error(`PDF text check failed for ${document.target}`)
       }
       console.log(`Generated ${document.target} (${result.total} page(s), selectable text verified)`)

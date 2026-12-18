@@ -117,6 +117,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
 }
 
 @page { margin: 0.75in; }
+@page ats { margin: 0.5in; }
 @page visual { margin: 0.5in; }
 @page letter { margin: 1in; }
 @media print {
@@ -202,4 +203,35 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
     margin-bottom: 0.65rem;
   }
   .column-print .resume-intro .contact { flex-direction: column; align-items: start; padding-right: 0.15in; margin: 0; }
+}
+/* Compact, linear ATS print layout. The visual resume and letter use their own styles. */
+@media print {
+  :root:has(body:not(.column-print) .resume-document) { font-size: 10pt; }
+  body:not(.column-print) .resume-document {
+    page: ats;
+    line-height: 1.2;
+  }
+  body:not(.column-print) .resume-document .identity { margin-bottom: 0.5rem; }
+  body:not(.column-print) .resume-document :is(.resume-intro, .resume-intro .contact) { margin-bottom: 0.4rem; }
+  body:not(.column-print) .resume-document .resume-section { margin-top: 0.4rem; }
+  body:not(.column-print) .resume-document .resume-section h2 {
+    font-size: 11.5pt;
+    margin-bottom: 0.2rem;
+    padding-bottom: 0.1rem;
+  }
+  body:not(.column-print) .resume-document .entry + .entry { margin-top: 0.3rem; }
+  body:not(.column-print) .resume-document .entry .meta { margin-bottom: 0.15rem; }
+  body:not(.column-print) .resume-document .entry ul { margin-top: 0.16rem; }
+  body:not(.column-print) .resume-document .entry li + li { margin-top: 0.05rem; }
+  body:not(.column-print) .resume-document .work-entry { break-inside: avoid; }
+  body:not(.column-print) .resume-document .skill-group :is(h3, p) { display: inline; }
+  body:not(.column-print) .resume-document .skill-group h3::after { content: ": "; }
+  body:not(.column-print) .resume-document .skill-group { margin-bottom: 0.18rem; }
+  body:not(.column-print) .resume-document .resume-sidebar { margin-top: 0.4rem; }
+  body:not(.column-print) .resume-document :is(.resume-sidebar .resume-section, .resume-sidebar .entry h3, .skill-group h3) {
+    font-size: 10pt;
+  }
+  body:not(.column-print) .resume-document .resume-sidebar .entry :is(h3, .meta) { display: inline; }
+  body:not(.column-print) .resume-document .resume-sidebar .entry h3::after { content: " | "; }
+  body:not(.column-print) .resume-document .resume-sidebar .entry > p:not(.meta) { margin-top: 0.1rem; }
 }

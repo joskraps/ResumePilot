@@ -157,7 +157,12 @@ export function Document({ config, kind, production }: {
           {hasLetter && <a href={isResume ? "./cover-letter/" : "./"} aria-current={!isResume ? "page" : undefined}>Cover letter</a>}
         </nav>
         <div className="actions">
-          {production && isResume && <a className={buttonVariants({ variant: "outline" })} href="./resume.pdf" download>ATS PDF</a>}
+          {production && isResume && (
+            <>
+              <a className={buttonVariants({ variant: "outline" })} href="./resume.pdf" target="_blank" rel="noopener">View ATS</a>
+              <a className={buttonVariants({ variant: "outline" })} href="./resume.pdf" download>ATS PDF</a>
+            </>
+          )}
           {production && <a className={buttonVariants()} href={isResume ? "./resume-columns.pdf" : "./cover-letter.pdf"} download>{isResume ? "Resume PDF" : "Download PDF"}</a>}
           <Button variant="outline" data-print hidden>{isResume ? "Print ATS PDF" : "Print / Save PDF"}</Button>
         </div>
