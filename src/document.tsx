@@ -26,6 +26,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return <section className="resume-section"><h2>{title}</h2>{children}</section>
 }
 
+function Highlight({ text }: { text: string }) {
+  const metrics = /(\b\d[\d,]*(?:\.\d+)?\s+\(\d+(?:\.\d+)?%\)|\b\d+(?:\.\d+)?%|\b(?:millions|billions|thousands) of (?:daily )?transactions\b)/gi
+  return <>{text.split(metrics).map((part, index) => index % 2 === 1 ? <strong key={index}>{part}</strong> : part)}</>
+}
+
 function Resume({ config }: { config: ResumeConfig }) {
   return (
     <>
@@ -36,11 +41,11 @@ function Resume({ config }: { config: ResumeConfig }) {
       {config.work.length > 0 && (
         <Section title="Work Experience">
           {config.work.map((work, index) => (
-            <article className="entry" key={index}>
+            <article className="entry work-entry" key={index}>
               <h3>{work.position}</h3>
-              <p className="meta"><strong>{work.company}</strong> | {formatRange(work.startDate, work.endDate)}</p>
+              <p className="meta work-meta"><strong>{work.company}</strong><span>{formatRange(work.startDate, work.endDate)}</span></p>
               {work.summary && <p>{work.summary}</p>}
-              {work.highlights.length > 0 && <ul>{work.highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}</ul>}
+              {work.highlights.length > 0 && <ul>{work.highlights.map((highlight, i) => <li key={i}><Highlight text={highlight} /></li>)}</ul>}
             </article>
           ))}
         </Section>
@@ -120,7 +125,7 @@ function Letter({ config, letter }: { config: ResumeConfig; letter: CoverLetter 
         )}
         <p>{letter.greeting}</p>
         {letter.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-        <div className="closing">{letter.closing}<br />{config.name}</div>
+        <div className="closing"><p>{letter.closing}</p><p className="signature">{config.name}</p></div>
       </section>
     </>
   )
@@ -135,25 +140,20 @@ export function Document({ config, kind, production }: {
   const hasLetter = Boolean(config.coverLetter?.paragraphs.length)
   return (
     <>
-      <header className="toolbar">
+      <header className={isResume ? "toolbar resume-toolbar" : "toolbar"}>
         <nav aria-label="Documents">
           <a href={isResume ? "./" : "../"} aria-current={isResume ? "page" : undefined}>Resume</a>
           {hasLetter && <a href={isResume ? "./cover-letter/" : "./"} aria-current={!isResume ? "page" : undefined}>Cover letter</a>}
         </nav>
         <div className="actions">
           {production && isResume && <a className={buttonVariants({ variant: "outline" })} href="./resume.pdf" download>ATS PDF</a>}
-          {production && <a className={buttonVariants()} href={isResume ? "./resume-columns.pdf" : "./cover-letter.pdf"} download>Download PDF</a>}
+          {production && <a className={buttonVariants()} href={isResume ? "./resume-columns.pdf" : "./cover-letter.pdf"} download>{isResume ? "Resume PDF" : "Download PDF"}</a>}
           <Button variant="outline" data-print hidden>{isResume ? "Print ATS PDF" : "Print / Save PDF"}</Button>
         </div>
       </header>
-      <main className="document" aria-label={isResume ? "Resume" : "Cover letter"}>
+      <main className={isResume ? "document resume-document" : "document letter-document"} aria-label={isResume ? "Resume" : "Cover letter"}>
         {isResume ? <Resume config={config} /> : <Letter config={config} letter={config.coverLetter!} />}
       </main>
     </>
   )
 }
-
-
-
-
-

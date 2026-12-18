@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource/carlito/latin-400.css";
+@import "@fontsource/carlito/latin-700.css";
 
 @theme inline {
   --color-background: #ffffff;
@@ -18,7 +20,7 @@
 }
 
 :root {
-  font-family: Calibri, Arial, Helvetica, sans-serif;
+  font-family: Carlito, Calibri, Arial, Helvetica, sans-serif;
   color: #20262e;
   background: #f1f3f5;
   font-synthesis: none;
@@ -41,9 +43,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+.resume-toolbar { max-width: 1050px; }
 .toolbar nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-.toolbar nav a { padding: 0.45rem 0.65rem; border-radius: 0.375rem; font-weight: 600; text-decoration: none; }
+.toolbar nav a { padding: 0.45rem 0.65rem; border-radius: 0.375rem; font-weight: 700; text-decoration: none; }
 .toolbar nav a[aria-current="page"] { background: #dce8f1; color: #214f75; }
+
 .document {
   background: #fff;
   max-width: 8.5in;
@@ -54,98 +58,105 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
   box-shadow: 0 4px 22px #20262e0b;
   overflow-wrap: anywhere;
 }
+.resume-document { max-width: 1050px; padding: 3.25rem 3.5rem; }
 .identity { margin-bottom: 1.65rem; }
-.identity h1 { font-size: 2.2rem; line-height: 1.1; font-weight: 750; letter-spacing: -0.025em; }
-.identity .title { font-size: 1.2rem; color: #214f75; font-weight: 600; margin-top: 0.25rem; }
-.contact { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; color: #485360; font-size: 0.88rem; margin-top: 0.65rem; }
+.identity h1 { font-size: 2.2rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; }
+.identity .title { font-size: 1.2rem; color: #214f75; font-weight: 700; margin-top: 0.25rem; }
+.contact { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.9rem; row-gap: 0.2rem; color: #485360; font-size: 0.88rem; margin-top: 0.65rem; }
+.contact > * { max-width: 100%; white-space: nowrap; }
 .contact a { text-decoration: underline; text-underline-offset: 2px; }
-.resume-section { margin-top: 1.2rem; }
-.resume-section h2 { color: #214f75; font-weight: 700; font-size: 1.05rem; border-bottom: 1px solid #d0d5db; margin-bottom: 0.55rem; padding-bottom: 0.18rem; }
-.entry + .entry { margin-top: 1rem; }
-.entry h3 { font-weight: 700; font-size: 1rem; line-height: 1.3; }
-.entry .meta { color: #485360; font-size: 0.9rem; margin: 0.12rem 0 0.4rem; }
-.entry ul { list-style: disc; padding-left: 1.2rem; margin-top: 0.45rem; }
-.entry li + li { margin-top: 0.2rem; }
-.skills { display: grid; gap: 0.25rem; }
-.letter p + p { margin-top: 1rem; }
-.letter .recipient { margin-bottom: 1.5rem; }
-.letter .closing { margin-top: 1.5rem; }
-@media (max-width: 640px) {
-  .toolbar { padding: 0.75rem; }
-  .document { padding: 1.35rem 1.1rem; border-inline: 0; min-height: auto; }
-  .identity h1 { font-size: 1.9rem; }
-}
-@page { margin: 1in; }
-@media print {
-  :root { background: #fff; font-size: 11pt; line-height: 1.32; color: #111; }
-  .toolbar { display: none !important; }
-  .document { width: auto; max-width: none; min-height: 0; padding: 0; margin: 0; border: 0; box-shadow: none; }
-  .identity { margin-bottom: 0.9rem; }
-  .identity h1 { font-size: 20pt; }
-  .identity .title { font-size: 12pt; }
-  .contact { font-size: 10pt; display: block; }
-  .contact > * { display: inline; }
-  .contact > * + *::before { content: " | "; }
-  .resume-section { margin-top: 0.8rem; }
-  .resume-section h2 { font-size: 12pt; margin-bottom: 0.35rem; break-after: avoid; color: #111; }
-  .entry h3, .entry .meta { break-after: avoid; }
-  .entry .meta { font-size: 10pt; }
-  .entry + .entry { margin-top: 0.65rem; }
-  .entry li, .skills > li { break-inside: avoid; }
-  p { orphans: 2; widows: 2; }
-  .contact a, .entry a, .identity .title, .contact, .entry .meta { color: #111; }
-}
 
-
-/* Resume layout: the career narrative leads the HTML reading order. */
 .resume-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
   grid-template-areas: "sidebar primary";
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.45fr);
+  gap: 2rem;
   align-items: start;
 }
 .resume-primary { grid-area: primary; min-width: 0; }
-.resume-sidebar { grid-area: sidebar; min-width: 0; border-right: 1px solid #d0d5db; padding-right: 1.1rem; }
+.resume-sidebar { grid-area: sidebar; min-width: 0; border-right: 1px solid #d0d5db; padding-right: 1.4rem; }
+.resume-section { margin-top: 1.25rem; }
+.resume-section h2 { color: #214f75; font-weight: 700; font-size: 1.12rem; border-bottom: 1px solid #d0d5db; margin-bottom: 0.55rem; padding-bottom: 0.18rem; }
 .resume-primary > .resume-section:first-child, .resume-sidebar > .resume-section:first-child { margin-top: 0; }
-.resume-sidebar .resume-section { font-size: 0.95rem; }
-.resume-sidebar .entry h3 { font-size: 0.95rem; }
-.skills { gap: 0.65rem; }
+.entry + .entry { margin-top: 1rem; }
+.entry h3 { font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.entry .meta { color: #485360; font-size: 0.9rem; margin: 0.12rem 0 0.4rem; }
+.work-entry h3 { font-size: 1.05rem; }
+.work-meta { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.65rem; }
+.work-meta strong { color: #214f75; font-weight: 700; }
+.work-meta span { white-space: nowrap; }
+.entry ul { list-style: disc; padding-left: 1.2rem; margin-top: 0.45rem; }
+.entry li + li { margin-top: 0.2rem; }
+.resume-sidebar .resume-section, .resume-sidebar .entry h3 { font-size: 0.95rem; }
+.skills { display: grid; gap: 0.9rem; }
 .skill-group h3 { font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
-.skill-group p { margin-top: 0.12rem; line-height: 1.45; }
+.skill-group p { margin-top: 0.15rem; line-height: 1.45; }
+
+.letter-document .identity { padding-bottom: 1rem; border-bottom: 1px solid #d0d5db; }
+.letter p + p { margin-top: 1rem; }
+.letter .recipient { margin-bottom: 1.5rem; }
+.letter .closing { margin-top: 1.5rem; }
+.letter .closing .signature { margin-top: 0.7rem; }
+
+@media screen and (max-width: 1080px) {
+  .resume-document, .resume-toolbar { margin-inline: 1rem; }
+  .resume-document { padding: 2rem; }
+}
 @media screen and (max-width: 640px) {
+  .toolbar { padding: 0.75rem; }
+  .document { padding: 1.35rem 1.1rem; margin-inline: 0; border-inline: 0; min-height: auto; }
+  .resume-toolbar { margin-inline: 0; }
+  .identity h1 { font-size: 1.9rem; }
+  .contact > * { white-space: normal; }
   .resume-columns { display: block; }
   .resume-sidebar { border: 0; padding: 0; margin-top: 1.2rem; }
 }
-@media print {
-  .resume-columns { display: block; }
-  .resume-sidebar { border: 0; padding: 0; margin-top: 0.8rem; }
-  .resume-sidebar .resume-section, .resume-sidebar .entry h3, .skill-group h3 { font-size: 11pt; }
-  .skills { display: block; }
-  .skill-group { break-inside: avoid; margin-bottom: 0.25rem; }
-  .skill-group p { margin-top: 0; line-height: inherit; }
-}
 
+@page { margin: 0.75in; }
+@page visual { margin: 0.5in; }
+@page letter { margin: 1in; }
 @media print {
-  .column-print .resume-columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr);
-    gap: 0.25in;
-  }
-  .column-print .resume-sidebar { border-right: 1px solid #d0d5db; padding-right: 0.15in; margin-top: 0; }
+  :root { background: #fff; font-size: 10.5pt; line-height: 1.25; color: #111; }
+  .toolbar { display: none !important; }
+  .document { width: auto; max-width: none; min-height: 0; padding: 0; margin: 0; border: 0; box-shadow: none; }
+  .identity { margin-bottom: 0.75rem; }
+  .identity h1 { font-size: 20pt; }
+  .identity .title { font-size: 12pt; }
+  .contact { font-size: 9.5pt; column-gap: 0.7rem; row-gap: 0.15rem; margin-top: 0.4rem; }
+  .contact > * { white-space: nowrap; }
+  .resume-section { margin-top: 0.65rem; }
+  .resume-section h2 { font-size: 12pt; margin-bottom: 0.3rem; break-after: avoid; color: #111; }
+  .entry h3, .entry .meta { break-after: avoid; }
+  .entry .meta { font-size: 10pt; margin: 0.1rem 0 0.25rem; }
+  .work-entry h3 { font-size: 10.5pt; }
+  .entry + .entry { margin-top: 0.5rem; }
+  .entry ul { margin-top: 0.28rem; }
+  .entry li { break-inside: avoid; }
+  .entry li + li { margin-top: 0.1rem; }
+  .entry li:first-child { break-after: avoid; }
+  .entry li:last-child { break-before: avoid; }
+  .work-entry > p:not(.meta) { break-after: avoid; }
+  p { orphans: 2; widows: 2; }
+  .contact a, .entry a, .identity .title, .contact, .entry .meta, .work-meta strong { color: #111; }
+  .resume-columns { display: block; }
+  .resume-sidebar { border: 0; padding: 0; margin-top: 0.65rem; }
+  .resume-sidebar .resume-section, .resume-sidebar .entry h3, .skill-group h3 { font-size: 10.5pt; }
+  .resume-sidebar .entry { break-inside: avoid; }
+  .skills { display: block; }
+  .skill-group { break-inside: avoid; margin-bottom: 0.2rem; }
+  .skill-group p { margin-top: 0; line-height: inherit; }
+
+  .column-print .document { page: visual; }
+  .column-print .resume-columns { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 2fr); gap: 0.25in; }
+  .column-print .resume-sidebar { border-right: 1px solid #d0d5db; padding-right: 0.15in; margin-top: 0; line-height: 1.23; }
   .column-print .resume-sidebar .resume-section, .column-print .resume-sidebar .entry h3,
   .column-print .skill-group h3 { font-size: 10pt; }
-}
-/* The visual PDF uses a slightly wider text area for the narrow sidebar. */
-@page visual { margin: 0.5in; }
-@media print {
-  .column-print .document { page: visual; }
-  .column-print .resume-sidebar { line-height: 1.25; }
-  .column-print .skill-group { margin-bottom: 0.15rem; }
-  .column-print .resume-sidebar .entry { break-inside: avoid; }
-  .column-print .entry + .entry { margin-top: 0.4rem; }
   .column-print .resume-sidebar .resume-section { margin-top: 0.55rem; }
   .column-print .resume-sidebar .resume-section:first-child { margin-top: 0; }
-}
+  .column-print .work-meta { justify-content: space-between; }
+  .column-print .skill-group { margin-bottom: 0.18rem; }
 
+  .letter-document { page: letter; font-size: 11pt; line-height: 1.35; }
+  .letter-document .identity { padding-bottom: 0.65rem; margin-bottom: 0.85rem; }
+  .letter .closing { break-inside: avoid; }
+}

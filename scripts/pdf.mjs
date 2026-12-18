@@ -25,7 +25,14 @@ try {
   for (const document of documents) {
     const response = await page.goto(base + document.route)
     if (!response?.ok()) throw new Error(`Could not load ${document.route || "resume"}`)
-    await page.evaluate(() => document.fonts.ready)
+    await page.emulateMedia({ media: "print" })
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      const fonts = await Promise.all([document.fonts.load("400 11pt Carlito"), document.fonts.load("700 11pt Carlito")])
+      if (fonts.some(faces => !faces.length || faces.some(face => face.status !== "loaded"))) {
+        throw new Error("The bundled Carlito font could not be loaded")
+      }
+    })
     const expectedText = await page.locator("main h1, main h2, .skill-group h3").allTextContents()
     if (document.columns) await page.locator("body").evaluate(body => body.classList.add("column-print"))
     await page.pdf({ path: document.target, format: "Letter", printBackground: false, tagged: true })
@@ -38,7 +45,7 @@ try {
         if (found === -1) throw new Error(`PDF heading missing or out of order: ${heading}`)
         position = found + heading.length
       }
-      if (result.text.includes("Print / Save PDF") || result.text.includes("Print ATS PDF") || result.text.includes("Download PDF")) {
+      if (result.text.includes("Print / Save PDF") || result.text.includes("Print ATS PDF") || result.text.includes("Download PDF") || result.text.includes("Resume PDF")) {
         throw new Error(`PDF text check failed for ${document.target}`)
       }
       console.log(`Generated ${document.target} (${result.total} page(s), selectable text verified)`)
@@ -50,7 +57,3 @@ try {
   await browser?.close()
   await new Promise(resolve => site.httpServer.close(resolve))
 }
-
-
-
-

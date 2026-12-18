@@ -75,7 +75,7 @@ Design tokens for initial implementation:
 | Link and interactive accent | #214F75 |
 | Rule | #D0D5DB |
 
-Use a Calibri, Arial, Helvetica, sans-serif stack. Body text is approximately 16 px on screen, and 11 pt when printed. Use 16–20 pt for the printed name, 12–14 pt for section headings, weight and whitespace for hierarchy. Keep content left aligned and use restrained section rules.
+Use bundled Carlito regular and bold (a Calibri-compatible typeface), followed by Calibri, Arial and Helvetica. Body text is approximately 16 px on screen, 10.5 pt in the two resume PDFs and 11 pt in the letter PDF. The PDF generator verifies that both bundled font weights load before printing. Use 16–20 pt for the printed name, 12–14 pt for section headings, weight and whitespace for hierarchy. Keep content left aligned and use restrained section rules.
 
 ```text
 [ Resume | Cover letter ]            [ ATS PDF | Download PDF | Print ATS PDF ]
@@ -96,7 +96,7 @@ Use a Calibri, Arial, Helvetica, sans-serif stack. Body text is approximately 16
    Spoken Languages
 ```
 
-On screen, center the document on a neutral background with responsive padding. On mobile, reduce paper padding and let controls wrap naturally above the document. Remove navigation and all interface chrome for print. Use US Letter with 1-inch margins for the ATS resume and cover letter. The visual resume uses 0.5-inch margins to give the sidebar room. Allow printing on A4 through the browser. Use normal document flow, avoid fixed page heights or clipped overflow, keep headings with their following content and avoid splitting individual bullets where practical. Permit long job histories to flow across multiple pages. Use dark text on white and preserve standard link text and bullet markers.
+On screen, center the desktop resume on a 1,050 px neutral canvas with a wide experience column and a dedicated skills sidebar. Keep the letter at the US Letter document width. On mobile, reduce paper padding and let controls wrap naturally above the document. Remove navigation and all interface chrome for print. Use US Letter with 0.75-inch margins for the ATS resume, 1-inch margins for the cover letter and 0.5-inch margins for the visual resume. Allow printing on A4 through the browser. Keep contact items together, differentiate employers and dates, emphasize existing quantified achievements, and avoid isolated opening or closing bullets. Add a divider beneath the letter contact block and spacing before the signature. Use normal document flow, avoid fixed page heights or clipped overflow, keep headings with their following content and avoid splitting individual bullets where practical. Permit long job histories to flow across multiple pages. Use dark text on white and preserve standard link text and bullet markers.
 
 This direction deliberately makes the professional identity and career content the focal points. The interface offers just the actions required to access and export it, and uses typography and document spacing to carry the design.
 
