@@ -147,35 +147,31 @@ certifications:
   - name: "MCTS SQL Server 2008 Development"
     issuer: "Microsoft"
 skills:
-  - name: "Languages"
+  - name: "Programming Languages"
     keywords:
-      - C#
       - TypeScript
-      - JavaScript
       - Java
+      - C#
+      - JavaScript
       - SQL
       - VB.NET
       - XSLT
-  - name: "Frameworks and Tools"
+  - name: "Frameworks & Libraries"
     keywords:
-      - .NET
-      - ASP.NET MVC
       - React
       - Preact
       - Node.js
-      - Framework7
+      - .NET
+      - ASP.NET MVC
       - Micronaut
       - Oracle JET
       - Oracle Redwood
       - Redux
-      - Entity Framework Core
-      - ASP.NET Web Forms
-      - Grafana
-      - New Relic
-  - name: "Database Management"
+  - name: "Databases & Data Access"
     keywords:
       - Microsoft SQL Server (MSSQL)
       - MySQL
+      - Entity Framework Core
       - ORM development
       - SQL Server profiling
   - name: "Software Development Skills"
@@ -189,55 +185,60 @@ skills:
       - Healthcare interoperability (HL7)
       - Application observability
       - SOLID principles
-  - name: "Testing"
+  - name: "Testing & Quality Engineering"
     keywords:
+      - Automated testing
+      - Behavior-driven development (BDD)
       - JUnit 5
       - Mockito
       - REST Assured
       - Jest
       - Preact Testing Library
       - Cucumber
-  - name: "CI/CD & DevOps"
+  - name: "DevOps & CI/CD"
     keywords:
       - CI/CD
       - Docker
-      - Maven
-      - OCI Build Service
-      - Webpack
       - Terraform
       - Helm
       - Argo CD
       - Jenkins
+      - OCI Build Service
+      - Maven
+      - Webpack
       - GitOps
       - Infrastructure as Code (IaC)
-      - Deployment automation
-  - name: "Cloud Technologies"
+  - name: "Cloud & Infrastructure"
     keywords:
+      - Oracle Cloud Infrastructure (OCI)
       - AWS
       - Amazon EKS
-      - Oracle Cloud Infrastructure (OCI)
       - Kubernetes
       - Traefik
       - IIS
-      - Windows Services
-      - Server provisioning
-  - name: "Security"
+  - name: "Observability & Monitoring"
+    keywords:
+      - Grafana
+      - New Relic
+      - Application telemetry
+      - Performance monitoring
+      - Structured logging
+  - name: "Application Security"
     keywords:
       - Secure software development
+      - Vulnerability remediation
       - Prisma Cloud
       - Fortify
-      - OpenSSL
       - OWASP ZAP
-      - Vulnerability remediation
-      - Secure logging
-  - name: "Leadership"
+      - OpenSSL
+  - name: "Technical Leadership"
     keywords:
       - Technical leadership
       - Product roadmapping
+      - Architectural planning
       - Cross-team collaboration
       - Mentoring
-      - Infrastructure planning
-      - Security champion
+      - Technical coordination
 # Edit this general draft for the position before publishing or sending.
 coverLetter:
   date: ""

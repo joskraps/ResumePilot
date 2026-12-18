@@ -39,7 +39,7 @@ Retain the existing instance in `Config/config.yaml`. Define a typed schema comp
 | profiles | Public text links using name, userName and URL |
 | work | Company, position, dates, summary and highlight bullets |
 | education | Institution, area, study type, dates and optional institution URL |
-| skills | Skill category names and keyword lists (Languages, Frameworks and Tools, Database Management, Software Development Skills, CI/CD & DevOps, Cloud Technologies, Security, Leadership) |
+| skills | Skill category names and keyword lists (Programming Languages, Frameworks & Libraries, Databases & Data Access, Software Development Skills, Testing & Quality Engineering, DevOps & CI/CD, Cloud & Infrastructure, Observability & Monitoring, Application Security, Technical Leadership) |
 | certifications | Certification name, optional issuer, date and URL |
 | languages | Name and fluency |
 | awards | Title, date, awarder and summary |
