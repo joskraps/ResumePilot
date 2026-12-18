@@ -1,0 +1,50 @@
+import { preview } from "vite"
+import { chromium } from "playwright"
+import { readFile, stat } from "node:fs/promises"
+import { PDFParse } from "pdf-parse"
+
+const site = await preview({
+  configFile: false,
+  base: "/ResumePilot/",
+  preview: { host: "127.0.0.1", port: 0 },
+})
+const address = site.httpServer.address()
+const base = `http://127.0.0.1:${address.port}/ResumePilot/`
+let browser
+
+try {
+  browser = await chromium.launch()
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  const documents = [{ route: "", target: "dist/resume.pdf" }]
+  if (await stat("dist/cover-letter/index.html").catch(() => null)) {
+    documents.push({ route: "cover-letter/", target: "dist/cover-letter/cover-letter.pdf" })
+  }
+  for (const document of documents) {
+    const response = await page.goto(base + document.route)
+    if (!response?.ok()) throw new Error(`Could not load ${document.route || "resume"}`)
+    await page.evaluate(() => document.fonts.ready)
+    const expectedText = await page.locator("main h1, main h2").allTextContents()
+    await page.pdf({ path: document.target, format: "Letter", printBackground: false, tagged: true })
+    const parser = new PDFParse({ data: await readFile(document.target) })
+    try {
+      const result = await parser.getText()
+      let position = 0
+      for (const heading of expectedText) {
+        const found = result.text.indexOf(heading, position)
+        if (found === -1) throw new Error(`PDF heading missing or out of order: ${heading}`)
+        position = found + heading.length
+      }
+      if (result.text.includes("Print / Save PDF") || result.text.includes("Download PDF")) {
+        throw new Error(`PDF text check failed for ${document.target}`)
+      }
+      console.log(`Generated ${document.target} (${result.total} page(s), selectable text verified)`)
+    } finally {
+      await parser.destroy()
+    }
+  }
+} finally {
+  await browser?.close()
+  await new Promise(resolve => site.httpServer.close(resolve))
+}
+
+

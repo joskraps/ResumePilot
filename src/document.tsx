@@ -1,0 +1,134 @@
+import type { ReactNode } from "react"
+import { Button, buttonVariants } from "./components/ui/button.tsx"
+import { formatDate, formatRange, type CoverLetter, type ResumeConfig } from "./config.ts"
+
+export type DocumentKind = "resume" | "cover-letter"
+
+function Identity({ config }: { config: ResumeConfig }) {
+  const location = [config.city, config.state].filter(Boolean).join(", ")
+  return (
+    <header className="identity">
+      <h1>{config.name}</h1>
+      <p className="title">{config.title}</p>
+      <div className="contact">
+        {location && <span>{location}</span>}
+        {config.email && <a href={`mailto:${config.email}`}>{config.email}</a>}
+        {config.phone && <a href={`tel:${config.phone.replace(/[^+\d]/g, "")}`}>{config.phone}</a>}
+        {config.profiles.map(profile => (
+          <a key={profile.url} href={profile.url}>{profile.name}{profile.userName ? `: ${profile.userName}` : ""}</a>
+        ))}
+      </div>
+    </header>
+  )
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return <section className="resume-section"><h2>{title}</h2>{children}</section>
+}
+
+function Resume({ config }: { config: ResumeConfig }) {
+  return (
+    <>
+      <Identity config={config} />
+      <Section title="Summary"><p>{config.summary}</p></Section>
+      {config.work.length > 0 && (
+        <Section title="Work Experience">
+          {config.work.map((work, index) => (
+            <article className="entry" key={index}>
+              <h3>{work.position}</h3>
+              <p className="meta"><strong>{work.company}</strong> | {formatRange(work.startDate, work.endDate)}</p>
+              {work.summary && <p>{work.summary}</p>}
+              {work.highlights.length > 0 && <ul>{work.highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}</ul>}
+            </article>
+          ))}
+        </Section>
+      )}
+      {config.skills.length > 0 && (
+        <Section title="Skills">
+          <ul className="skills">
+            {config.skills.map((skill, index) => (
+              <li key={index}><strong>{skill.name}</strong>{skill.keywords.length > 0 && `: ${skill.keywords.join(", ")}`}</li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {config.education.length > 0 && (
+        <Section title="Education">
+          {config.education.map((education, index) => (
+            <article className="entry" key={index}>
+              <h3>{education.area}</h3>
+              <p className="meta">
+                {education.url ? <a href={education.url}>{education.institution}</a> : education.institution}
+                {" | "}{formatRange(education.startDate, education.endDate)}
+              </p>
+            </article>
+          ))}
+        </Section>
+      )}
+      {config.awards.length > 0 && (
+        <Section title="Awards">
+          {config.awards.map((award, index) => (
+            <article className="entry" key={index}>
+              <h3>{award.title}</h3>
+              <p className="meta">{award.awarder} | {formatDate(award.date)}</p>
+              {award.summary && <p>{award.summary}</p>}
+            </article>
+          ))}
+        </Section>
+      )}
+      {config.languages.length > 0 && (
+        <Section title="Languages">
+          <ul>{config.languages.map((language, index) => <li key={index}>{language.name}{language.fluency && ` — ${language.fluency}`}</li>)}</ul>
+        </Section>
+      )}
+    </>
+  )
+}
+
+function Letter({ config, letter }: { config: ResumeConfig; letter: CoverLetter }) {
+  return (
+    <>
+      <Identity config={config} />
+      <section className="letter" aria-label="Cover letter">
+        {(letter.date || letter.recipient.name || letter.recipient.company) && (
+          <div className="recipient">
+            {letter.date && <div>{formatDate(letter.date)}</div>}
+            {letter.recipient.name && <div>{letter.recipient.name}</div>}
+            {letter.recipient.company && <div>{letter.recipient.company}</div>}
+          </div>
+        )}
+        <p>{letter.greeting}</p>
+        {letter.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+        <div className="closing">{letter.closing}<br />{config.name}</div>
+      </section>
+    </>
+  )
+}
+
+export function Document({ config, kind, production }: {
+  config: ResumeConfig
+  kind: DocumentKind
+  production: boolean
+}) {
+  const isResume = kind === "resume"
+  const hasLetter = Boolean(config.coverLetter?.paragraphs.length)
+  return (
+    <>
+      <header className="toolbar">
+        <nav aria-label="Documents">
+          <a href={isResume ? "./" : "../"} aria-current={isResume ? "page" : undefined}>Resume</a>
+          {hasLetter && <a href={isResume ? "./cover-letter/" : "./"} aria-current={!isResume ? "page" : undefined}>Cover letter</a>}
+        </nav>
+        <div className="actions">
+          {production && <a className={buttonVariants()} href={isResume ? "./resume.pdf" : "./cover-letter.pdf"} download>Download PDF</a>}
+          <Button variant="outline" data-print hidden>Print / Save PDF</Button>
+        </div>
+      </header>
+      <main className="document" aria-label={isResume ? "Resume" : "Cover letter"}>
+        {isResume ? <Resume config={config} /> : <Letter config={config} letter={config.coverLetter!} />}
+      </main>
+    </>
+  )
+}
+
+

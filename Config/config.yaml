@@ -1,0 +1,117 @@
+name: "Joel Sparks"
+birthDate: "1987-03-25"
+email: "joskraps@gmail.com"
+phone: "(740) 319-7446"
+state: "Ohio"
+city: "Zanesville"
+summary: "Proven expertise in managing all stages of the software development life cycle. Excellent analytical and problem solving skills to confidently execute tasks from start to finish."
+title: "Senior Software Engineer"
+portraitImage: "img/profileImage.jpg"
+bannerImage: ""
+qrCodeImage: ""
+languages:
+  - name: "English"
+    fluency: "Native Speaker"
+profiles:
+  - name: "LinkedIn"
+    icon: "faLinkedin"
+    userName: "joel-sparks-45051338"
+    url: "https://www.linkedin.com/in/joel-sparks-45051338"
+  - name: "Github"
+    icon: "faGithub"
+    userName: "joskraps"
+    url: "https://github.com/joskraps"
+education:
+  - institution: "Zane State College"
+    url: "https://www.zanestate.edu/"
+    area: "A.A.B, Software Development"
+    studyType: "Associates"
+    startDate: "8/1/2007"
+    endDate: "10/1/2009"
+  - institution: "Zane State College"
+    url: "https://www.zanestate.edu/"
+    area: "A.A.B, Interactive Digital Media"
+    studyType: "Associates"
+    startDate: "8/1/2007"
+    endDate: "10/1/2009"
+  - institution: "Zane State College"
+    url: "https://www.zanestate.edu/"
+    area: "A.A.B, E-Commerce"
+    studyType: "Associates"
+    startDate: "8/1/2007"
+    endDate: "10/1/2009"
+work:
+  - company: "Oracle"
+    position: "IC3 / Senior Member of Technical Staff / Senior Software Engineer"
+    startDate: "10/10/2022"
+    endDate: ""
+    summary: |
+      Lead engineer on our Long Term Care product
+    highlights:
+      - |
+        Technical lead for product road mapping and planning
+      - |
+        Manage full life cyle of two current PWA applications: react/typescript/node/MySQL and .NET MVC with react and framework7/.NET API/MSSQL. Both PWAs run on k8s (EKS), configured via terraform, deployed via ArgoCD, and served via helm charts
+      - |
+        Responsible for infrastructure updates and maintenance (k8s, argoCD, helm,traefik, jenkins)
+      - |
+        Infrastrucure planning for move from AWS to OCI (Oracle cloud)
+      - |
+        Security champion responsible for researching/resolving flagged security vulnerabilities (Prisma, Fortify, OpenSSL, OWASP, Zap)
+  - company: "Cerner"
+    position: "Senior Software Engineer"
+    startDate: "08/10/2016"
+    endDate: "10/10/2022"
+    summary: |
+      Successfully uplifted our legacy kiosk application to a modern and fast PWA
+    highlights:
+      - |
+        Mobile PWA development using typescript, node api, and MySQL db.
+      - |
+        Heavy typescript and node development using MySQL
+      - |
+        Legacy asp.net application support and patches
+      - |
+        New Relic instrumentation for site and user analytics
+      - |
+        BDD using cucumber and jest
+      - |
+        Implemented coding standards/linting and integrated in ci/cd pipeline
+      - |
+        Worked closely with internal product teams to more closely integrate our point of care application with Cerner's EHR ecosystem
+awards:
+  - title: "Cerner Masters recipient"
+    date: "2014-11-0"
+    awarder: "Cerner"
+    summary: "Cerner Masters program is a recognition program designed to recognize outstanding individual accomplishments and highlight associates across Cerner who reflect our core values and deliver excellent results."
+skills:
+  - name: "dotnet/c#"
+    level: 95
+    keywords:
+      - "dotnet"
+      - "c#"
+  - name: "MS SQL"
+    level: 85
+    keywords:
+      - "microsoft sql server"
+      - "ms sql"
+  - name: "Typescript"
+    level: 80
+    keywords:
+      - "typescript"
+  - name: "React"
+    level: 80
+    keywords:
+      - "react"
+# Edit this general draft for the position before publishing or sending.
+coverLetter:
+  date: ""
+  recipient:
+    name: ""
+    company: ""
+  greeting: "Dear Hiring Manager,"
+  paragraphs:
+    - "I am interested in opportunities as a senior software engineer. My experience spans the full software development life cycle, including technical leadership, application development, infrastructure planning and production support."
+    - "At Oracle, I serve as a lead engineer for a long-term care product, managing progressive web applications and contributing to product roadmapping, infrastructure maintenance and security remediation. Previously, at Cerner, I helped modernize a legacy kiosk application into a progressive web application and collaborated with product teams on integration with the electronic health record ecosystem."
+    - "My background includes React, TypeScript, Node.js, .NET, relational databases and cloud-native infrastructure. I would welcome the opportunity to discuss how my experience could contribute to your engineering team. Thank you for your consideration."
+  closing: "Sincerely,"
