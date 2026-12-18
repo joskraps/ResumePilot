@@ -30,6 +30,8 @@ function Resume({ config }: { config: ResumeConfig }) {
   return (
     <>
       <Identity config={config} />
+      <div className="resume-columns">
+      <div className="resume-primary">
       <Section title="Summary"><p>{config.summary}</p></Section>
       {config.work.length > 0 && (
         <Section title="Work Experience">
@@ -43,13 +45,18 @@ function Resume({ config }: { config: ResumeConfig }) {
           ))}
         </Section>
       )}
+      </div>
+      <aside className="resume-sidebar" aria-label="Skills and qualifications">
       {config.skills.length > 0 && (
         <Section title="Skills">
-          <ul className="skills">
+          <div className="skills">
             {config.skills.map((skill, index) => (
-              <li key={index}><strong>{skill.name}</strong>{skill.keywords.length > 0 && `: ${skill.keywords.join(", ")}`}</li>
+              <div className="skill-group" key={index}>
+                <h3>{skill.name}</h3>
+                <p>{skill.keywords.join(", ")}</p>
+              </div>
             ))}
-          </ul>
+          </div>
         </Section>
       )}
       {config.education.length > 0 && (
@@ -61,6 +68,18 @@ function Resume({ config }: { config: ResumeConfig }) {
                 {education.url ? <a href={education.url}>{education.institution}</a> : education.institution}
                 {" | "}{formatRange(education.startDate, education.endDate)}
               </p>
+            </article>
+          ))}
+        </Section>
+      )}
+      {config.certifications.length > 0 && (
+        <Section title="Certifications">
+          {config.certifications.map((certification, index) => (
+            <article className="entry" key={index}>
+              <h3>{certification.url ? <a href={certification.url}>{certification.name}</a> : certification.name}</h3>
+              {(certification.issuer || certification.date) && (
+                <p className="meta">{[certification.issuer, certification.date && formatDate(certification.date)].filter(Boolean).join(" | ")}</p>
+              )}
             </article>
           ))}
         </Section>
@@ -77,10 +96,12 @@ function Resume({ config }: { config: ResumeConfig }) {
         </Section>
       )}
       {config.languages.length > 0 && (
-        <Section title="Languages">
+        <Section title="Spoken Languages">
           <ul>{config.languages.map((language, index) => <li key={index}>{language.name}{language.fluency && ` — ${language.fluency}`}</li>)}</ul>
         </Section>
       )}
+      </aside>
+      </div>
     </>
   )
 }
@@ -120,8 +141,9 @@ export function Document({ config, kind, production }: {
           {hasLetter && <a href={isResume ? "./cover-letter/" : "./"} aria-current={!isResume ? "page" : undefined}>Cover letter</a>}
         </nav>
         <div className="actions">
-          {production && <a className={buttonVariants()} href={isResume ? "./resume.pdf" : "./cover-letter.pdf"} download>Download PDF</a>}
-          <Button variant="outline" data-print hidden>Print / Save PDF</Button>
+          {production && isResume && <a className={buttonVariants({ variant: "outline" })} href="./resume.pdf" download>ATS PDF</a>}
+          {production && <a className={buttonVariants()} href={isResume ? "./resume-columns.pdf" : "./cover-letter.pdf"} download>Download PDF</a>}
+          <Button variant="outline" data-print hidden>{isResume ? "Print ATS PDF" : "Print / Save PDF"}</Button>
         </div>
       </header>
       <main className="document" aria-label={isResume ? "Resume" : "Cover letter"}>
@@ -130,5 +152,8 @@ export function Document({ config, kind, production }: {
     </>
   )
 }
+
+
+
 
 

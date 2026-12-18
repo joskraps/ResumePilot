@@ -60,6 +60,7 @@ const schema = z.object({
   profiles: z.array(profileSchema).default([]),
   work: z.array(workSchema).default([]),
   education: z.array(educationSchema).default([]),
+  certifications: z.array(z.object({ name: text, issuer: optionalText, date: endDate, url: optionalUrl })).default([]),
   skills: z.array(z.object({ name: text, keywords: z.array(text).default([]) })).default([]),
   languages: z.array(z.object({ name: text, fluency: optionalText })).default([]),
   awards: z.array(z.object({ title: text, date: text.refine(value => dateParts(value, true) !== undefined, "Use a valid date"), awarder: text, summary: optionalText })).default([]),

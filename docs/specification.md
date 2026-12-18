@@ -19,7 +19,7 @@ A career owner maintains one YAML file, runs a build and receives a static, shar
 | ID | Requirement |
 | --- | --- |
 | FR-01 | Read the root `Config/config.yaml` at build time, validate it and normalize the data before rendering. |
-| FR-02 | Render name, title, selected contact links, Summary, Work Experience, Skills and Education, plus populated optional Languages and Awards sections. Sort employment and education newest first, with ongoing roles first. |
+| FR-02 | Render name, title, selected contact links, Summary, Work Experience, Skills and Education, plus populated optional Certifications, Languages and Awards sections. Sort employment and education newest first, with ongoing roles first. |
 | FR-03 | Add a configurable cover-letter document with shared author/contact information and independently editable recipient, date, greeting, paragraphs and closing. |
 | FR-04 | Generate static HTML for the resume and cover letter at `index.html` and `cover-letter/index.html` with complete readable document content. |
 | FR-05 | Provide keyboard-accessible document navigation, a Print / Save PDF action, and a build-generated downloadable PDF for each document. |
@@ -39,7 +39,8 @@ Retain the existing instance in `Config/config.yaml`. Define a typed schema comp
 | profiles | Public text links using name, userName and URL |
 | work | Company, position, dates, summary and highlight bullets |
 | education | Institution, area, study type, dates and optional institution URL |
-| skills | Skill group names and keyword lists; optionally display meaningful level text |
+| skills | Skill category names and keyword lists (Languages, Frameworks and Tools, Database Management, Software Development Skills, CI/CD & DevOps, Cloud Technologies, Security, Leadership) |
+| certifications | Certification name, optional issuer, date and URL |
 | languages | Name and fluency |
 | awards | Title, date, awarder and summary |
 | birthDate, portraitImage, bannerImage, qrCodeImage | Retained as legacy source fields, excluded from the generated documents |
@@ -61,7 +62,7 @@ The letter author comes from the shared profile. A complete, authored letter is 
 
 ## 5. Visual and print design
 
-A calm, typographic professional document. The identity block is the strongest focal point, with readable hierarchy and compact vertical spacing. The document follows a single uninterrupted reading column for both visual scanning and ATS extraction.
+A calm, typographic professional document. The identity block is the strongest focal point, with readable hierarchy and compact vertical spacing. The desktop resume uses a narrow left sidebar for skills, education, certifications, awards and spoken languages, alongside a wider column for summary and work experience. Mobile layouts and the ATS PDF follow a single-column reading order. A separate two-column PDF matches the visual layout.
 
 Design tokens for initial implementation:
 
@@ -77,28 +78,25 @@ Design tokens for initial implementation:
 Use a Calibri, Arial, Helvetica, sans-serif stack. Body text is approximately 16 px on screen, and 11 pt when printed. Use 16–20 pt for the printed name, 12–14 pt for section headings, weight and whitespace for hierarchy. Keep content left aligned and use restrained section rules.
 
 ```text
-[ Resume | Cover letter ]                   [ Print / Save PDF ]
+[ Resume | Cover letter ]            [ ATS PDF | Download PDF | Print ATS PDF ]
 
                  NAME
-                 Professional title
-                 City, contact links
+                 Professional title and contact links
 
-                 Summary
-                 Concise professional overview
-
-                 Work Experience
-                 Position, company
-                 Dates
-                 • Achievement
-
-                 Skills
-                 Group: keyword, keyword
-
-                 Education
-                 Degree, institution, dates
+   Skills                         Summary
+   Languages                      Professional overview
+   Frameworks and Tools
+   Database Management            Work Experience
+   Software Development Skills    Position, company, dates
+   Cloud Technologies             • Achievements
+   Leadership
+                                  
+   Education
+   Awards
+   Spoken Languages
 ```
 
-On screen, center the document on a neutral background with responsive padding. On mobile, reduce paper padding and let controls wrap naturally above the document. Remove navigation and all interface chrome for print. Use US Letter with 1-inch margins by default and allow printing on A4 through the browser. Use normal document flow, avoid fixed page heights or clipped overflow, keep headings with their following content and avoid splitting individual bullets where practical. Permit long job histories to flow across multiple pages. Use dark text on white and preserve standard link text and bullet markers.
+On screen, center the document on a neutral background with responsive padding. On mobile, reduce paper padding and let controls wrap naturally above the document. Remove navigation and all interface chrome for print. Use US Letter with 1-inch margins for the ATS resume and cover letter. The visual resume uses 0.5-inch margins to give the sidebar room. Allow printing on A4 through the browser. Use normal document flow, avoid fixed page heights or clipped overflow, keep headings with their following content and avoid splitting individual bullets where practical. Permit long job histories to flow across multiple pages. Use dark text on white and preserve standard link text and bullet markers.
 
 This direction deliberately makes the professional identity and career content the focal points. The interface offers just the actions required to access and export it, and uses typography and document spacing to carry the design.
 
@@ -134,7 +132,7 @@ ATS compatibility is a design and verification target. Actual processing and ran
 | Template | One reverse-chronological format, with optional sections |
 | Editing | Manual YAML editing, with local development preview |
 | Cover letter | One authored letter in YAML, using shared career identity |
-| PDF export | Native browser print dialog plus build-generated downloadable PDF, independently per document |
+| PDF export | Native browser print dialog, single-column ATS resume PDF, visual two-column resume PDF and separate cover-letter PDF |
 | Public contact data | Allow the supported contact fields; author reviews values before publishing |
 | Page length | Prefer 1–2 pages for the resume and one for the letter; no content truncation |
 | Targeting | Author edits summary, skills and letter for the intended opportunity; future variant support is outside V1 |
@@ -149,5 +147,7 @@ ATS compatibility is a design and verification target. Actual processing and ran
 5. Add local-use documentation and the GitHub Pages build/deploy workflow.
 
 Each phase is complete when its relevant acceptance criteria have been verified against the production output.
+
+
 
 

@@ -4,7 +4,7 @@ email: "joskraps@gmail.com"
 phone: "(740) 319-7446"
 state: "Ohio"
 city: "Zanesville"
-summary: "Proven expertise in managing all stages of the software development life cycle. Excellent analytical and problem solving skills to confidently execute tasks from start to finish."
+summary: "Senior Software Engineer with 17+ years of experience in healthcare technology, full-stack application development, and cloud-native architecture. Proven technical leader specializing in application modernization, scalable infrastructure, secure software development, and CI/CD automation. Track record of delivering measurable improvements in application performance and security while mentoring engineers and collaborating across product teams."
 title: "Senior Software Engineer"
 portraitImage: "img/profileImage.jpg"
 bannerImage: ""
@@ -55,18 +55,24 @@ work:
       - |
         Responsible for infrastructure updates and maintenance (k8s, argoCD, helm,traefik, jenkins)
       - |
+        Prototype for our mobile PWA refactor using Framework7/React, .NET 7 (c#) web api with entity framework core, MySQL
+      - |
         Infrastrucure planning for move from AWS to OCI (Oracle cloud)
       - |
-        Security champion responsible for researching/resolving flagged security vulnerabilities (Prisma, Fortify, OpenSSL, OWASP, Zap)
+        Security champion responsible for researching/resolving flagged security vulnerabilities (Prisma, Fortify, OpenSSL, OWASP, Zap). In the first six months, I reduced the number of flagging issues by 1700 (72%) including all critical issues.
+      - |
+        Prototype application rebuild using Oracle Redwood/various other internal tools and frameworks
+      - |
+        Fixed bug in legacy application which has been in the wild for 15+ years - this reduced processing time of point of care observations under load by ~97.7% (564 second average down to 13 seconds)
   - company: "Cerner"
     position: "Senior Software Engineer"
     startDate: "08/10/2016"
     endDate: "10/10/2022"
     summary: |
-      Successfully uplifted our legacy kiosk application to a modern and fast PWA
+      Successfully uplifted our legacy kiosk application to a modern and fast PWA which utilized React, Framework7-React, Redux, Typescript, ASP.NET, and MSSQL
     highlights:
       - |
-        Mobile PWA development using typescript, node api, and MySQL db.
+        Mobile PWA development using react/typescript, node api, and MySQL db.
       - |
         Heavy typescript and node development using MySQL
       - |
@@ -79,30 +85,142 @@ work:
         Implemented coding standards/linting and integrated in ci/cd pipeline
       - |
         Worked closely with internal product teams to more closely integrate our point of care application with Cerner's EHR ecosystem
+      - |
+        Mentored multiple junior interns and new hires
+      - |
+        Maintain internal client support and hosted operations home brewed tools
+  - company: "Cerner"
+    position: "Software Engineer"
+    startDate: "2012-03-10"
+    endDate: "2016-08-10"
+    summary: |
+      Junior engineer primarily focused on sustaining asp.net work
+    highlights:
+      - |
+        VB.NET/C# development
+      - |
+        Legacy application maintenance and patches (ASP.NET web forms)
+      - |
+        Client HL7(adt/mfn) integrations
+      - |
+        Created micro ORM (.net to MSSQL) and data tier re-write which handles millions of daily transactions
+      - |
+        Obtained MCTS SQL Server 2008 development certification. Drove standardization and source control of our database schema
+  - company: "Cerner"
+    position: "Systems Engineer"
+    startDate: "2010-05-10"
+    endDate: "2012-03-10"
+    summary: |
+      Client onboarding and environment maintenance
+    highlights:
+      - |
+        Creation and maintenance of tools to both automate or streamline hosted operations tasks and client support
+      - |
+        Created command line tools to automatically copy update packages out to all of our servers
+      - |
+        Custom XSLT work for vendor integrations
+      - |
+        Responsible for new client installations including IIS, MSSQL, Windows services, HL7 integrations
+      - |
+        Server provisioning and forecasting
+  - company: "Resource Systems"
+    position: "Technical Support Technician"
+    startDate: "2009-10-10"
+    endDate: "2010-05-10"
+    summary: |
+      Escalation point for client care and advanced diagnositcs/debugging of production code
+    highlights:
+      - |
+        On call support for our healthcare point of care application
+      - |
+        Technical troubleshooting of production bugs including ASP.NET debugging and SQL Server profiling
+      - |
+        Documented production bugs and reproduction steps prior to development escalation
 awards:
   - title: "Cerner Masters recipient"
     date: "2014-11-0"
     awarder: "Cerner"
     summary: "Cerner Masters program is a recognition program designed to recognize outstanding individual accomplishments and highlight associates across Cerner who reflect our core values and deliver excellent results."
+certifications:
+  - name: "MCTS SQL Server 2008 Development"
+    issuer: "Microsoft"
 skills:
-  - name: "dotnet/c#"
-    level: 95
+  - name: "Languages"
     keywords:
-      - "dotnet"
-      - "c#"
-  - name: "MS SQL"
-    level: 85
+      - C#
+      - TypeScript
+      - JavaScript
+      - SQL
+      - VB.NET
+      - XSLT
+  - name: "Frameworks and Tools"
     keywords:
-      - "microsoft sql server"
-      - "ms sql"
-  - name: "Typescript"
-    level: 80
+      - .NET
+      - ASP.NET MVC
+      - React
+      - Node.js
+      - Framework7
+      - Jest
+      - Cucumber
+      - New Relic
+      - Redux
+      - Entity Framework Core
+      - ASP.NET Web Forms
+      - Oracle Redwood
+  - name: "Database Management"
     keywords:
-      - "typescript"
-  - name: "React"
-    level: 80
+      - Microsoft SQL Server (MSSQL)
+      - MySQL
+      - ORM development
+      - Database schema management
+      - SQL Server profiling
+  - name: "Software Development Skills"
     keywords:
-      - "react"
+      - Progressive web applications (PWA)
+      - API development
+      - Software development life cycle (SDLC)
+      - Behavior-driven development (BDD)
+      - HL7 integrations
+      - Performance optimization
+      - Production debugging
+      - Application modernization
+      - Coding standards
+  - name: "CI/CD & DevOps"
+    keywords:
+      - CI/CD
+      - Terraform
+      - Helm
+      - Argo CD
+      - Jenkins
+      - GitOps
+      - Infrastructure as Code (IaC)
+      - Deployment automation
+  - name: "Cloud Technologies"
+    keywords:
+      - AWS
+      - Amazon EKS
+      - Oracle Cloud Infrastructure (OCI)
+      - Kubernetes
+      - Traefik
+      - IIS
+      - Windows Services
+      - Server provisioning
+  - name: "Security"
+    keywords:
+      - Secure software development
+      - Prisma Cloud
+      - Fortify
+      - OpenSSL
+      - OWASP ZAP
+      - Vulnerability remediation
+  - name: "Leadership"
+    keywords:
+      - Technical leadership
+      - Product roadmapping
+      - Cross-team collaboration
+      - Mentoring
+      - Infrastructure planning
+      - Security champion
 # Edit this general draft for the position before publishing or sending.
 coverLetter:
   date: ""
@@ -111,7 +229,10 @@ coverLetter:
     company: ""
   greeting: "Dear Hiring Manager,"
   paragraphs:
-    - "I am interested in opportunities as a senior software engineer. My experience spans the full software development life cycle, including technical leadership, application development, infrastructure planning and production support."
-    - "At Oracle, I serve as a lead engineer for a long-term care product, managing progressive web applications and contributing to product roadmapping, infrastructure maintenance and security remediation. Previously, at Cerner, I helped modernize a legacy kiosk application into a progressive web application and collaborated with product teams on integration with the electronic health record ecosystem."
-    - "My background includes React, TypeScript, Node.js, .NET, relational databases and cloud-native infrastructure. I would welcome the opportunity to discuss how my experience could contribute to your engineering team. Thank you for your consideration."
+    - "I am writing to express my interest in a Senior Software Engineer position. With over 17 years of experience in healthcare technology, I bring extensive expertise in full-stack development, cloud-native infrastructure, application modernization, and technical leadership."
+    - "In my current role at Oracle, I serve as a lead engineer for a long-term care product, overseeing the development and maintenance of progressive web applications built with React, TypeScript, Node.js, and .NET. I contribute to product roadmapping, infrastructure modernization, and cloud migration planning while managing production environments that leverage Kubernetes, Terraform, Helm, and Argo CD."
+    - "Throughout my career, I have focused on delivering measurable improvements. At Oracle, I reduced application processing time by 97.7%, from 564 seconds to 13 seconds, and resolved 1,700 flagged security findings within six months, including all critical issues. At Cerner, I modernized legacy applications, developed data access solutions supporting millions of daily transactions, and mentored junior engineers."
+    - "My combination of hands-on engineering, technical leadership, and cross-functional collaboration enables me to deliver scalable, secure, and reliable software that supports business and customer needs."
+    - "I would welcome the opportunity to discuss how my experience and technical expertise could contribute to your engineering team. Thank you for your time and consideration."
   closing: "Sincerely,"
+

@@ -15,7 +15,10 @@ let browser
 try {
   browser = await chromium.launch()
   const page = await browser.newPage({ javaScriptEnabled: false })
-  const documents = [{ route: "", target: "dist/resume.pdf" }]
+  const documents = [
+    { route: "", target: "dist/resume.pdf" },
+    { route: "", target: "dist/resume-columns.pdf", columns: true },
+  ]
   if (await stat("dist/cover-letter/index.html").catch(() => null)) {
     documents.push({ route: "cover-letter/", target: "dist/cover-letter/cover-letter.pdf" })
   }
@@ -23,18 +26,19 @@ try {
     const response = await page.goto(base + document.route)
     if (!response?.ok()) throw new Error(`Could not load ${document.route || "resume"}`)
     await page.evaluate(() => document.fonts.ready)
-    const expectedText = await page.locator("main h1, main h2").allTextContents()
+    const expectedText = await page.locator("main h1, main h2, .skill-group h3").allTextContents()
+    if (document.columns) await page.locator("body").evaluate(body => body.classList.add("column-print"))
     await page.pdf({ path: document.target, format: "Letter", printBackground: false, tagged: true })
     const parser = new PDFParse({ data: await readFile(document.target) })
     try {
       const result = await parser.getText()
       let position = 0
       for (const heading of expectedText) {
-        const found = result.text.indexOf(heading, position)
+        const found = result.text.indexOf(heading, document.columns ? 0 : position)
         if (found === -1) throw new Error(`PDF heading missing or out of order: ${heading}`)
         position = found + heading.length
       }
-      if (result.text.includes("Print / Save PDF") || result.text.includes("Download PDF")) {
+      if (result.text.includes("Print / Save PDF") || result.text.includes("Print ATS PDF") || result.text.includes("Download PDF")) {
         throw new Error(`PDF text check failed for ${document.target}`)
       }
       console.log(`Generated ${document.target} (${result.total} page(s), selectable text verified)`)
@@ -46,5 +50,7 @@ try {
   await browser?.close()
   await new Promise(resolve => site.httpServer.close(resolve))
 }
+
+
 
 
