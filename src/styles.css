@@ -68,7 +68,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
 .identity .title { font-size: 1.2rem; color: #214f75; font-weight: 700; margin: 0; }
 .contact { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.9rem; row-gap: 0.2rem; color: #485360; font-size: 0.88rem; margin-top: 0.65rem; }
 .contact > * { max-width: 100%; white-space: nowrap; }
-.contact a { text-decoration: underline; text-underline-offset: 2px; }
+.contact a { display: inline-flex; align-items: baseline; gap: 0.4em; text-decoration: underline; text-underline-offset: 2px; }
+.contact a svg { width: 0.95em; height: 0.95em; flex-shrink: 0; align-self: center; }
 
 .resume-columns {
   display: grid;
@@ -97,6 +98,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
 .skill-group p { margin-top: 0.15rem; line-height: 1.45; }
 
 .letter-document .identity { padding-bottom: 1rem; border-bottom: 1px solid #d0d5db; }
+@media screen {
+  .letter-document .contact { column-gap: 0.5rem; font-size: 0.84rem; }
+}
 .letter p + p { margin-top: 1rem; }
 .letter .recipient { margin-bottom: 1.5rem; }
 .letter .closing { margin-top: 1.5rem; }
@@ -285,4 +289,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
 }
 @media screen and (max-width: 640px) {
   .resume-document.ats-view { padding: 1.35rem 1.1rem; }
+}
+/* Keep the ATS PDF's contact information as plain selectable text. */
+@media print {
+  body:not(.column-print) .resume-document .contact a { display: inline; }
+  body:not(.column-print) .resume-document .contact a svg { display: none; }
 }

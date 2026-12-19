@@ -1,18 +1,32 @@
 import type { ReactNode } from "react"
+import { Mail, Phone, ExternalLink } from "lucide-react"
+import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons"
 import { Button, buttonVariants } from "./components/ui/button.tsx"
 import { formatDate, formatRange, type CoverLetter, type ResumeConfig } from "./config.ts"
 
 export type DocumentKind = "resume" | "cover-letter"
+
+function ProfileIcon({ name }: { name: string }) {
+  const brand = name.toLowerCase() === "linkedin" ? faLinkedinIn
+    : name.toLowerCase() === "github" ? faGithub : undefined
+  if (!brand) return <ExternalLink aria-hidden="true" focusable="false" />
+  const [width, height, , , path] = brand.icon
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} fill="currentColor" aria-hidden="true" focusable="false">
+      {Array.isArray(path) ? path.map((segment, index) => <path key={index} d={segment} />) : <path d={path} />}
+    </svg>
+  )
+}
 
 function Contact({ config }: { config: ResumeConfig }) {
   const location = [config.city, config.state].filter(Boolean).join(", ")
   return (
     <div className="contact">
         {location && <span>{location}</span>}
-        {config.email && <a href={`mailto:${config.email}`}>{config.email}</a>}
-        {config.phone && <a href={`tel:${config.phone.replace(/[^+\d]/g, "")}`}>{config.phone}</a>}
+        {config.email && <a href={`mailto:${config.email}`}><Mail aria-hidden="true" focusable="false" />{config.email}</a>}
+        {config.phone && <a href={`tel:${config.phone.replace(/[^+\d]/g, "")}`}><Phone aria-hidden="true" focusable="false" />{config.phone}</a>}
         {config.profiles.map(profile => (
-          <a key={profile.url} href={profile.url}>{profile.name}{profile.userName ? `: ${profile.userName}` : ""}</a>
+          <a key={profile.url} href={profile.url}><ProfileIcon name={profile.name} />{profile.name}{profile.userName ? `: ${profile.userName}` : ""}</a>
         ))}
     </div>
   )
