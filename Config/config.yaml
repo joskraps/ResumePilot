@@ -11,13 +11,13 @@ bannerImage: ""
 qrCodeImage: ""
 languages:
   - name: "English"
-    fluency: "Native Speaker"
+    fluency: "Native speaker"
 profiles:
   - name: "LinkedIn"
     icon: "faLinkedin"
     userName: "joel-sparks-45051338"
     url: "https://www.linkedin.com/in/joel-sparks-45051338"
-  - name: "Github"
+  - name: "GitHub"
     icon: "faGithub"
     userName: "joskraps"
     url: "https://github.com/joskraps"
@@ -25,19 +25,19 @@ education:
   - institution: "Zane State College"
     url: "https://www.zanestate.edu/"
     area: "A.A.B. in Software Development"
-    studyType: "Associates"
+    studyType: "Associate degree"
     startDate: "8/1/2007"
     endDate: "10/1/2009"
   - institution: "Zane State College"
     url: "https://www.zanestate.edu/"
     area: "A.A.B. in Interactive Digital Media"
-    studyType: "Associates"
+    studyType: "Associate degree"
     startDate: "8/1/2007"
     endDate: "10/1/2009"
   - institution: "Zane State College"
     url: "https://www.zanestate.edu/"
     area: "A.A.B. in E-Commerce"
-    studyType: "Associates"
+    studyType: "Associate degree"
     startDate: "8/1/2007"
     endDate: "10/1/2009"
 work:
@@ -57,15 +57,15 @@ work:
       - |
         Design and develop full-stack solutions using Preact, TypeScript, Oracle Redwood, Oracle JET, Java 21, Micronaut, and REST APIs on OCI; configure cloud-native CI/CD with OCI Build Service, Docker, Kubernetes, and Helm.
       - |
-        Translate product-owner requirements into technical designs, specifications, and implementation plans using AI-assisted spec-driven development (SDD), including code generation, automated testing, and code review.
+        Translate product owner requirements into technical designs, specifications, and implementation plans using AI-assisted spec-driven development (SDD), including code generation, automated testing, and code review.
       - |
         Identify cross-team integration gaps, coordinate technical solutions, and drive changes across dependent engineering teams to deliver features.
       - |
-        Instrument frontend and backend telemetry, execution-time and performance metrics, error tracking, structured diagnostics, and Grafana monitoring.
+        Instrument frontend and backend applications with telemetry, execution-time metrics, error tracking, structured diagnostics, and Grafana monitoring.
       - |
         Strengthen application and release security through secure logging, sensitive-data sanitization, service identity isolation, request signing, automated CI security checks, and regression testing.
       - |
-        Managed two Long-Term Care progressive web applications (PWAs) across the software development lifecycle (SDLC) using React, TypeScript, Node.js, .NET MVC, Framework7, MySQL, and SQL Server; maintained Amazon EKS with Terraform, Argo CD, Helm, Traefik, and Jenkins.
+        Managed two Long-Term Care progressive web applications (PWAs) across the software development lifecycle (SDLC) using React, TypeScript, Node.js, ASP.NET MVC, Framework7, MySQL, and SQL Server; maintained Amazon EKS with Terraform, Argo CD, Helm, Traefik, and Jenkins.
       - |
         Prototyped mobile PWA modernization with Framework7, React, .NET 7 Web API, Entity Framework Core, and MySQL; planned an AWS-to-OCI migration before resources shifted to Gen2 EHR delivery.
   - company: "Cerner"
@@ -136,7 +136,7 @@ work:
         Documented software defects and reproduction steps to facilitate engineering escalation and resolution.
 awards:
   - title: "Cerner Masters recipient"
-    date: "2014-11-0"
+    date: "2014-11"
     awarder: "Cerner"
     summary: "Recognized for outstanding individual accomplishments, demonstrating Cerner's core values and delivering exceptional results."
 certifications:
@@ -176,7 +176,7 @@ skills:
     keywords:
       - Spec-driven development (SDD)
       - AI-assisted development
-      - Software Architecture & Design (Vertical Slice Architecture, Command Query Responsibility Segregation (CQRS))
+      - Software Architecture & Design — Vertical Slice Architecture / Command Query Responsibility Segregation (CQRS)
       - Full-stack development
       - API design and development
       - Application modernization
