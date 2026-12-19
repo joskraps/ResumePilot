@@ -150,8 +150,6 @@ skills:
       - C#
       - JavaScript
       - SQL
-      - VB.NET
-      - XSLT
   - name: "Frameworks & Libraries"
     keywords:
       - React
@@ -162,34 +160,29 @@ skills:
       - Micronaut
       - Oracle JET
       - Oracle Redwood
-      - Redux
+      - Redux / Redux Toolkit
       - ASP.NET Core
       - SignalR
       - Tailwind CSS
       - React Router
-      - Redux Toolkit
   - name: "Databases & Data Access"
     keywords:
       - Microsoft SQL Server (MSSQL)
       - MySQL
       - Entity Framework Core
-      - ORM development
-      - SQL Server profiling
+      - Object-relational mapping (ORM)
       - Redis
-      - HybridCache
   - name: "Software Development Skills"
     keywords:
       - Spec-driven development (SDD)
       - AI-assisted development
-      - Technical design and architecture
+      - Software Architecture & Design (Vertical Slice Architecture, Command Query Responsibility Segregation (CQRS))
       - Full-stack development
       - API design and development
       - Application modernization
       - Healthcare interoperability (HL7)
       - Application observability
       - SOLID principles
-      - Vertical Slice Architecture
-      - CQRS
       - Event-Driven Architecture
       - Real-time application development
       - Transactional outbox pattern
@@ -200,13 +193,11 @@ skills:
       - JUnit 5
       - Mockito
       - REST Assured
-      - Jest
-      - Preact Testing Library
+      - Jest / Vitest
+      - React Testing Library / Preact Testing Library
       - Cucumber
       - xUnit
-      - Vitest
       - Playwright
-      - React Testing Library
       - Integration testing
       - End-to-end testing
   - name: "DevOps & CI/CD"
@@ -218,8 +209,6 @@ skills:
       - Argo CD
       - Jenkins
       - OCI Build Service
-      - Maven
-      - Webpack
       - GitOps
       - Infrastructure as Code (IaC)
       - .NET Aspire
@@ -227,17 +216,13 @@ skills:
   - name: "Cloud & Infrastructure"
     keywords:
       - Oracle Cloud Infrastructure (OCI)
-      - AWS
+      - Amazon Web Services (AWS)
       - Amazon EKS
       - Kubernetes
-      - Traefik
-      - IIS
   - name: "Observability & Monitoring"
     keywords:
       - Grafana
       - New Relic
-      - Application telemetry
-      - Performance monitoring
       - Structured logging
       - OpenTelemetry
       - Prometheus
@@ -249,10 +234,8 @@ skills:
       - Prisma Cloud
       - Fortify
       - OWASP ZAP
-      - OpenSSL
       - OAuth 2.0
-      - JWT authentication
-      - ASP.NET Core Identity
+      - JSON Web Token (JWT) authentication
   - name: "Technical Leadership"
     keywords:
       - Engineering team leadership
