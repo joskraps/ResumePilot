@@ -38,6 +38,8 @@ npm run preview
 - `npm run build` validates the configuration, generates static HTML, bundles assets, and produces the PDFs with Playwright Chromium.
 - `npm run preview` serves the existing production build, including its PDF downloads.
 
+Run `npm run test:regression` to rebuild and check isolated invalid and minimal YAML fixtures, optional-section and cover-letter omission, narrow-screen keyboard navigation and overflow, and Letter/A4 print content and pagination. Temporary fixture builds leave the career configuration untouched.
+
 Production artifacts are generated in `dist/`.
 
 | Path | Purpose |

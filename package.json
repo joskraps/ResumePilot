@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/pdf.mjs",
     "preview": "vite preview",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test:regression": "npm run build && node scripts/regression.mjs"
   },
   "repository": {
     "type": "git",

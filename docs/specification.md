@@ -131,7 +131,7 @@ Generated PDFs use US Letter. Browser-native printing also permits user-selected
 - `src/styles.css` contains the shared design tokens, bundled Carlito fonts and screen/print layouts.
 - `src/client.ts` provides progressive enhancement for the layout toggle and print buttons. The document text has no client-side data dependency.
 - Build assets and links are project-relative, including the nested cover-letter route. `scripts/pdf.mjs` serves the built site under `/ResumePilot/` and uses Playwright Chromium to generate tagged US Letter PDFs. PDF text extraction uses pdf-parse.
-- The build verifies that both bundled font weights load, expected headings are present, ATS headings are in document order, expected ATS semantic text is present and print toolbar text is absent. Page counts are reported. Additional content verification, visual review and live URL checks are performed when publishing.
+- The build verifies that both bundled font weights load, expected headings are present, ATS headings are in document order, expected ATS semantic text is present and print toolbar text is absent. Page counts are reported. `scripts/regression.mjs` exercises isolated configuration fixtures and the current production output through `npm run test:regression`. Additional visual review and live URL checks are performed when publishing.
 - The static application requires no backend, database, runtime YAML fetch or third-party runtime service.
 
 | Production path | Output |
@@ -159,8 +159,10 @@ The verified items below describe the current implementation and completed publi
 - [x] Both published resume PDFs contain two pages and the cover-letter PDF contains one page. The visual resume keeps all five current employment entries intact.
 - [x] Current public contact text remains selectable, and the final education dates and cover-letter contact row have been visually verified.
 - [x] Local commands, artifact paths, live links and deployment steps are documented in the README.
-- [ ] Re-run invalid-configuration and empty-optional-section fixture checks against the current build. The schema and omission behavior are implemented.
-- [ ] Re-run the narrow-screen and A4 print regression checks against the final content and layouts. Earlier 320 px and A4 checks passed on previous revisions.
+- [x] Isolated invalid-configuration fixture builds fail with field-specific errors for missing name, invalid email or profile URL, invalid start or reversed end date, and an empty letter paragraph. Failed builds produce no deployable fixture output.
+- [x] Minimal and empty-section fixtures omit optional sections, stale cover-letter HTML/PDF artifacts, navigation and private legacy field values. A short configured resume and cover letter each generate one page in both Letter and A4 print formats.
+- [x] The current resume in both layouts and the cover letter render at 320 px without horizontal overflow. Keyboard activation switches the ATS layout while preserving the same content.
+- [x] Current Chromium A4 print output preserves the complete resume content across two pages in both layouts and the cover letter across one page. The final A4 pages and narrow-screen headers were visually reviewed without clipping or overlap. The repeatable regression command passed on the current profile.
 
 ATS compatibility is a design and verification target. Actual processing and ranking vary between ATS vendors.
 
@@ -181,6 +183,6 @@ ATS compatibility is a design and verification target. Actual processing and ran
 
 1. Agree on content or design changes with the owner and update the affected specification requirements.
 2. Apply approved changes to YAML or the implementation, keeping the career source independent of rendering logic.
-3. Run TypeScript checks and the production build. Verify the impacted HTML layouts, downloadable PDFs and content checks.
+3. Run TypeScript checks and the production build. Run `npm run test:regression` when configuration, responsive layout or printing changes. Verify the impacted HTML layouts, downloadable PDFs and content checks.
 4. Commit and push approved changes when publishing is requested. Monitor Actions to completion and validate the live documents.
 5. If deployment fails after a successful artifact upload and a retry encounters duplicate Pages artifacts, dispatch a fresh workflow run for the intended branch.
