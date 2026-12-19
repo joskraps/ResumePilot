@@ -61,7 +61,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
 .resume-document { max-width: 1050px; padding: 3.25rem 3.5rem; }
 .identity { margin-bottom: 1.65rem; }
 .identity-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
-.resume-document .identity { margin-bottom: 2rem; }
+.resume-document .identity { margin-bottom: 1.1rem; }
 .resume-document .identity h1 { font-size: 3rem; font-weight: 400; }
 .resume-document .identity .title { font-size: 1.3rem; font-weight: 700; margin: 0; }
 .identity h1 { font-size: 2.2rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; }
@@ -165,7 +165,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
   .letter-document .identity { padding-bottom: 0.65rem; margin-bottom: 0.85rem; }
   .letter .closing { break-inside: avoid; }
 }
-/* The identity spans the page; the summary and contact details share a row. */
+/* The identity and contact details sit alongside the summary. */
 .resume-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.45fr);

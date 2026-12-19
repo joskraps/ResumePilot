@@ -42,9 +42,11 @@ function Highlight({ text }: { text: string }) {
 function Resume({ config }: { config: ResumeConfig }) {
   return (
     <>
-      <Identity config={config} showContact={false} />
       <div className="resume-intro">
-        <Contact config={config} />
+        <div className="resume-identity">
+          <Identity config={config} showContact={false} />
+          <Contact config={config} />
+        </div>
         <Section title="Summary"><p>{config.summary}</p></Section>
       </div>
       <div className="resume-columns">
