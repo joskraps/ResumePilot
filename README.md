@@ -55,7 +55,7 @@ The build checks bundled font loading, PDF headings, selectable text, toolbar ex
 
 ## Publish
 
-GitHub Pages is enabled on the public [ResumePilot repository](https://github.com/joskraps/ResumePilot/) with GitHub Actions as the deployment source. Pushing changes to `main` triggers the [build and deploy workflow](.github/workflows/pages.yml), which installs dependencies and Chromium, generates the documents and deploys `dist/`.
+GitHub Pages is enabled on the public [ResumePilot repository](https://github.com/joskraps/ResumePilot/) with GitHub Actions as the deployment source. Pushing changes to `main` triggers the [build and deploy workflow](.github/workflows/pages.yml), which installs dependencies and Chromium, runs `npm run test:regression` to build and validate the documents and deploys `dist/` only after the suite passes.
 
 The workflow can also be launched manually from the repository's Actions tab. If a failed deployment retry reports duplicate `github-pages` artifacts, start a fresh workflow run for the same branch.
 

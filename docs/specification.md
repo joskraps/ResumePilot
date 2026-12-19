@@ -143,7 +143,7 @@ Generated PDFs use US Letter. Browser-native printing also permits user-selected
 | `dist/cover-letter/cover-letter.pdf` | Optional cover-letter PDF |
 | `dist/assets/` | Bundled CSS, JavaScript and fonts |
 
-GitHub Actions publishes the generated `dist/` directory on pushes to `main` and supports manual workflow dispatch. GitHub Pages is configured to use GitHub Actions. The live site is [joskraps.github.io/ResumePilot](https://joskraps.github.io/ResumePilot/).
+GitHub Actions installs dependencies and Chromium, runs `npm run test:regression` (which includes the production build), and publishes the generated `dist/` directory only after the regression suite succeeds. The workflow runs on pushes to `main` and supports manual workflow dispatch. GitHub Pages is configured to use GitHub Actions. The live site is [joskraps.github.io/ResumePilot](https://joskraps.github.io/ResumePilot/).
 
 ## 7. Acceptance criteria and verification status
 
@@ -162,7 +162,7 @@ The verified items below describe the current implementation and completed publi
 - [x] Isolated invalid-configuration fixture builds fail with field-specific errors for missing name, invalid email or profile URL, invalid start or reversed end date, and an empty letter paragraph. Failed builds produce no deployable fixture output.
 - [x] Minimal and empty-section fixtures omit optional sections, stale cover-letter HTML/PDF artifacts, navigation and private legacy field values. A short configured resume and cover letter each generate one page in both Letter and A4 print formats.
 - [x] The current resume in both layouts and the cover letter render at 320 px without horizontal overflow. Keyboard activation switches the ATS layout while preserving the same content.
-- [x] Current Chromium A4 print output preserves the complete resume content across two pages in both layouts and the cover letter across one page. The final A4 pages and narrow-screen headers were visually reviewed without clipping or overlap. The repeatable regression command passed on the current profile.
+- [x] Current Chromium A4 print output preserves the complete resume content across two pages in both layouts and the cover letter across one page. The final A4 pages and narrow-screen headers were visually reviewed without clipping or overlap. The repeatable regression command passed on the current profile and is required before Pages deployment.
 
 ATS compatibility is a design and verification target. Actual processing and ranking vary between ATS vendors.
 
