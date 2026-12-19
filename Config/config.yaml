@@ -163,6 +163,11 @@ skills:
       - Oracle JET
       - Oracle Redwood
       - Redux
+      - ASP.NET Core
+      - SignalR
+      - Tailwind CSS
+      - React Router
+      - Redux Toolkit
   - name: "Databases & Data Access"
     keywords:
       - Microsoft SQL Server (MSSQL)
@@ -170,6 +175,8 @@ skills:
       - Entity Framework Core
       - ORM development
       - SQL Server profiling
+      - Redis
+      - HybridCache
   - name: "Software Development Skills"
     keywords:
       - Spec-driven development (SDD)
@@ -181,6 +188,11 @@ skills:
       - Healthcare interoperability (HL7)
       - Application observability
       - SOLID principles
+      - Vertical Slice Architecture
+      - CQRS
+      - Event-Driven Architecture
+      - Real-time application development
+      - Transactional outbox pattern
   - name: "Testing & Quality Engineering"
     keywords:
       - Automated testing
@@ -191,6 +203,12 @@ skills:
       - Jest
       - Preact Testing Library
       - Cucumber
+      - xUnit
+      - Vitest
+      - Playwright
+      - React Testing Library
+      - Integration testing
+      - End-to-end testing
   - name: "DevOps & CI/CD"
     keywords:
       - CI/CD
@@ -204,6 +222,8 @@ skills:
       - Webpack
       - GitOps
       - Infrastructure as Code (IaC)
+      - .NET Aspire
+      - Vite
   - name: "Cloud & Infrastructure"
     keywords:
       - Oracle Cloud Infrastructure (OCI)
@@ -219,6 +239,9 @@ skills:
       - Application telemetry
       - Performance monitoring
       - Structured logging
+      - OpenTelemetry
+      - Prometheus
+      - Serilog
   - name: "Application Security"
     keywords:
       - Secure software development
@@ -227,6 +250,9 @@ skills:
       - Fortify
       - OWASP ZAP
       - OpenSSL
+      - OAuth 2.0
+      - JWT authentication
+      - ASP.NET Core Identity
   - name: "Technical Leadership"
     keywords:
       - Engineering team leadership

@@ -223,7 +223,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #214f75; outline-offs
   body:not(.column-print) .resume-document .entry .meta { margin-bottom: 0.15rem; }
   body:not(.column-print) .resume-document .entry ul { margin-top: 0.16rem; }
   body:not(.column-print) .resume-document .entry li + li { margin-top: 0.05rem; }
-  body:not(.column-print) .resume-document .work-entry { break-inside: avoid; }
   body:not(.column-print) .resume-document .skill-group :is(h3, p) { display: inline; }
   body:not(.column-print) .resume-document .skill-group h3::after { content: ": "; }
   body:not(.column-print) .resume-document .skill-group { margin-bottom: 0.18rem; }
