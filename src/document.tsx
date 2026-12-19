@@ -96,9 +96,9 @@ function Resume({ config }: { config: ResumeConfig }) {
           {config.education.map((education, index) => (
             <article className="entry" key={index}>
               <h3>{education.area}</h3>
-              <p className="meta">
+              <p className="meta education-meta">
                 {education.url ? <a href={education.url}>{education.institution}</a> : education.institution}
-                {" | "}{formatRange(education.startDate, education.endDate)}
+                <span className="education-separator">{" | "}</span><span className="education-dates">{formatRange(education.startDate, education.endDate)}</span>
               </p>
             </article>
           ))}
