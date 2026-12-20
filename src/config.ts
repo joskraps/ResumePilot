@@ -4,7 +4,13 @@ import { z } from "zod"
 
 const text = z.string().trim().min(1)
 const optionalText = z.string().trim().optional()
-const webUrl = z.url().refine(value => /^https?:\/\//i.test(value), "Use an HTTP or HTTPS URL")
+const webUrl = z.url().refine(value => /^https?:\/\//i.test(value), "Use an HTTP or HTTPS URL").refine(value => {
+  try {
+    const url = new URL(value)
+    return !url.username && !url.password
+  } catch { return false }
+}, "URL must not contain embedded credentials")
+const phone = z.string().trim().refine(value => !value || (/^\+?[\d().\s-]+$/.test(value) && value.replace(/\D/g, "").length >= 7 && value.replace(/\D/g, "").length <= 15), "Use a valid phone number").optional()
 const optionalUrl = z.union([webUrl, z.literal("")]).optional()
 
 function dateParts(value: string, allowLegacyZeroDay = false) {
@@ -53,7 +59,7 @@ const schema = z.object({
   name: text,
   title: text,
   email: z.union([z.email(), z.literal("")]).optional(),
-  phone: optionalText,
+  phone,
   city: optionalText,
   state: optionalText,
   summary: text,
@@ -79,7 +85,12 @@ function newestFirst<T extends { startDate: string; endDate?: string }>(entries:
 }
 
 export function loadConfig(path: string): ResumeConfig {
-  const source = parse(readFileSync(path, "utf8"))
+  let source: unknown
+  try {
+    source = parse(readFileSync(path, "utf8"))
+  } catch (error) {
+    throw new Error(`Could not read Config/config.yaml: ${error instanceof Error ? error.message : String(error)}`)
+  }
   const result = schema.safeParse(source)
   if (!result.success) {
     throw new Error("Invalid Config/config.yaml:\n" + result.error.issues
@@ -95,6 +106,7 @@ export function loadConfig(path: string): ResumeConfig {
   }
   return {
     ...data,
+    skills: data.skills.filter(group => group.keywords.length > 0),
     work: newestFirst(data.work),
     education: newestFirst(data.education),
     awards: [...data.awards].sort((a, b) => Number(dateParts(b.date, true)) - Number(dateParts(a.date, true))),

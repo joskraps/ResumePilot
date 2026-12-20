@@ -28,7 +28,7 @@ Maintain a single YAML career profile and generate a shareable, static professio
 | FR-06 | Provide print-specific styling. Native resume printing uses the single-column ATS format, and the cover letter prints independently. Hide interface controls in all printed documents. |
 | FR-07 | Provide local development, build, check and preview commands and a GitHub Actions deployment workflow. |
 | FR-08 | Report actionable configuration validation errors and prevent invalid output from being deployed. |
-| FR-09 | Generate text-selectable US Letter PDFs for the ATS resume, visual resume and configured cover letter. Verify bundled font loading, expected headings, ATS text content and the absence of toolbar text. |
+| FR-09 | Generate text-selectable US Letter PDFs for the ATS resume, visual resume and configured cover letter. Verify bundled font loading, expected headings, ATS text content and the absence of toolbar text. The regression suite checks the actual generated Letter PDFs for complete configured content and current page counts. |
 | FR-10 | For the current approved career content, retain two pages in each resume PDF and one page in the cover letter. Preserve complete career content when future changes require different pagination. |
 
 ## 4. Configuration contract
@@ -70,10 +70,10 @@ The sender comes from the shared profile. A nonempty paragraphs array enables th
 ### Validation and normalization
 
 - Required strings and individual highlight, keyword and paragraph strings are nonempty after trimming.
-- Email is optional but validated when supplied. Profile links use HTTP/HTTPS URLs, and education and certification links are optional HTTP/HTTPS URLs.
+- Email and phone are optional but validated when supplied. Public HTTP/HTTPS URLs must not contain embedded credentials. Empty skill categories are omitted.
 - Accepted date strings include quoted ISO dates, year-month precision and existing M/D/YYYY values. An empty or omitted end date displays as Present. A supplied end date must be on or after the start date. Dates display as abbreviated month and year. The legacy zero-day award form remains accepted as month-only precision for backward compatibility.
 - Optional section arrays default to empty arrays, and empty sections are omitted. React renders authored content as escaped text.
-- The GitHub repository is public. The source YAML remains publicly accessible, including legacy fields excluded from generated documents. The owner reviews source content before publishing.
+- The GitHub repository is public. The source YAML remains publicly accessible, and unused private legacy values should be removed from the source. Previously committed values remain in Git history. The owner reviews source content before publishing.
 
 ## 5. Visual and print design
 
@@ -143,7 +143,7 @@ Generated PDFs use US Letter. Browser-native printing also permits user-selected
 | `dist/cover-letter/cover-letter.pdf` | Optional cover-letter PDF |
 | `dist/assets/` | Bundled CSS, JavaScript and fonts |
 
-GitHub Actions installs dependencies and Chromium, runs `npm run test:regression` (which includes the production build), and publishes the generated `dist/` directory only after the regression suite succeeds. The workflow runs on pushes to `main` and supports manual workflow dispatch. GitHub Pages is configured to use GitHub Actions. The live site is [joskraps.github.io/ResumePilot](https://joskraps.github.io/ResumePilot/).
+GitHub Actions installs dependencies and Chromium, runs `npm run test:regression` (which includes the production build), and publishes the generated `dist/` directory only after the regression suite succeeds. Build and deployment use separate jobs with deployment permissions scoped to the deployment job. Actions are pinned to verified commit SHAs, and Dependabot checks npm and Actions dependencies weekly. The workflow runs on pushes to `main` and supports manual workflow dispatch. GitHub Pages is configured to use GitHub Actions. The live site is [joskraps.github.io/ResumePilot](https://joskraps.github.io/ResumePilot/).
 
 ## 7. Acceptance criteria and verification status
 
@@ -163,6 +163,10 @@ The verified items below describe the current implementation and completed publi
 - [x] Minimal and empty-section fixtures omit optional sections, stale cover-letter HTML/PDF artifacts, navigation and private legacy field values. A short configured resume and cover letter each generate one page in both Letter and A4 print formats.
 - [x] The current resume in both layouts and the cover letter render at 320 px without horizontal overflow. Keyboard activation switches the ATS layout while preserving the same content.
 - [x] Current Chromium A4 print output preserves the complete resume content across two pages in both layouts and the cover letter across one page. The final A4 pages and narrow-screen headers were visually reviewed without clipping or overlap. The repeatable regression command passed on the current profile and is required before Pages deployment.
+
+- [x] Generated Letter artifacts are checked for complete configured content, expected page counts and absence of controls.
+- [x] Credential-bearing URLs and malformed phones fail validation, empty skill groups are omitted, and regression subprocesses have bounded execution and cleanup.
+- [x] Build and deployment use scoped permissions and pinned actions, with weekly automated dependency updates.
 
 ATS compatibility is a design and verification target. Actual processing and ranking vary between ATS vendors.
 

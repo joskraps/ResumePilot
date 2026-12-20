@@ -56,13 +56,13 @@ try {
       }
       if (isAts) {
         const normalized = normalizeText(result.text)
-        for (const content of expectedContent) {
+        for (const [index, content] of expectedContent.entries()) {
           if (!normalized.includes(normalizeText(content))) {
-            throw new Error(`ATS PDF content missing: ${content}`)
+            throw new Error(`ATS PDF content missing at document text item ${index + 1}`)
           }
         }
       }
-      if (result.text.includes("View ATS") || result.text.includes("Print / Save PDF") || result.text.includes("Print ATS PDF") || result.text.includes("Download PDF") || result.text.includes("Resume PDF")) {
+      if (result.text.includes("View ATS") || result.text.includes("Print / Save PDF") || result.text.includes("Print ATS PDF") || result.text.includes("Download PDF") || result.text.includes("Resume PDF") || result.text.includes("ATS layout") || result.text.includes("Two-column") || result.text.includes("ATS PDF")) {
         throw new Error(`PDF text check failed for ${document.target}`)
       }
       console.log(`Generated ${document.target} (${result.total} page(s), selectable text verified)`)

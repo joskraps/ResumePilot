@@ -51,16 +51,16 @@ Production artifacts are generated in `dist/`.
 | `cover-letter/cover-letter.pdf` | Cover letter PDF, when configured |
 | `assets/` | Bundled CSS, JavaScript and fonts |
 
-The build checks bundled font loading, PDF headings, selectable text, toolbar exclusion and the presence of resume content in the ATS PDF. Review actual page layouts and page counts before publishing changes. The current career history fits two pages in both resume PDFs and one page in the cover letter.
+The build checks bundled font loading, PDF headings, selectable text, toolbar exclusion and the presence of resume content in the ATS PDF. The regression suite validates the actual generated Letter PDFs for current page counts, content and toolbar exclusion. Review actual page layouts before publishing changes. The current career history fits two pages in both resume PDFs and one page in the cover letter.
 
 ## Publish
 
-GitHub Pages is enabled on the public [ResumePilot repository](https://github.com/joskraps/ResumePilot/) with GitHub Actions as the deployment source. Pushing changes to `main` triggers the [build and deploy workflow](.github/workflows/pages.yml), which installs dependencies and Chromium, runs `npm run test:regression` to build and validate the documents and deploys `dist/` only after the suite passes.
+GitHub Pages is enabled on the public [ResumePilot repository](https://github.com/joskraps/ResumePilot/) with GitHub Actions as the deployment source. Pushing changes to `main` triggers the [build and deploy workflow](.github/workflows/pages.yml), which installs dependencies and Chromium, runs `npm run test:regression` to build and validate the documents and deploys `dist/` in a separate, permission-scoped job only after the suite passes. Dependabot checks npm and Actions dependencies weekly.
 
 The workflow can also be launched manually from the repository's Actions tab. If a failed deployment retry reports duplicate `github-pages` artifacts, start a fresh workflow run for the same branch.
 
 After deployment, verify the public site and PDF downloads, including the ATS content and page count.
 
-The source repository is public. Review all values in `Config/config.yaml` before pushing, including legacy fields excluded from generated documents.
+The source repository is public. Review all values in `Config/config.yaml` before pushing, Unused private legacy fields have been removed from the current YAML. Earlier values may remain in Git history.
 
 See the [project specification](docs/specification.md) for the configuration contract, design and verification criteria.

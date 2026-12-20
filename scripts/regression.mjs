@@ -9,10 +9,11 @@ import { preview } from "vite"
 import { parse, stringify } from "yaml"
 
 const project = await realpath(resolve(dirname(fileURLToPath(import.meta.url)), ".."))
-const fixture = await mkdtemp(join(project, ".regression-"))
 const vite = join(project, "node_modules", "vite", "bin", "vite.js")
 const base = "/ResumePilot/"
 const currentConfig = parse(await readFile(join(project, "Config", "config.yaml"), "utf8"))
+
+const fixture = await mkdtemp(join(project, ".regression-"))
 
 const shortConfig = {
   name: "Regression Candidate",
@@ -27,7 +28,7 @@ const shortConfig = {
 }
 
 function runNode(args, cwd) {
-  const result = spawnSync(process.execPath, args, { cwd, encoding: "utf8" })
+  const result = spawnSync(process.execPath, args, { cwd, encoding: "utf8", timeout: 120_000 })
   if (result.error) throw result.error
   return result
 }
@@ -79,13 +80,13 @@ async function verifyPdf(data, expectedContent, pages, label) {
     const result = await parser.getText()
     const text = normalize(result.text)
     assert.equal(result.total, pages, `${label} page count`)
-    for (const content of expectedContent) {
-      assert.ok(text.includes(normalize(content)), `${label} missing text: ${content}`)
+    for (const [index, content] of expectedContent.entries()) {
+      assert.ok(text.includes(normalize(content)), `${label} missing configured content item ${index + 1}`)
     }
     for (const page of result.pages) {
       assert.ok(page.text.trim(), `${label} contains an empty page`)
     }
-    assert.doesNotMatch(text, /Print ATS PDF|Print \/ Save PDF|Download PDF|Resume PDF/)
+    assert.doesNotMatch(text, /Print ATS PDF|Print \/ Save PDF|Download PDF|Resume PDF|ATS PDF|ATS layout|Two-column/)
     console.log(`PASS ${label}: ${pages} page(s), ${expectedContent.length} content checks`)
   } finally {
     await parser.destroy()
@@ -171,6 +172,8 @@ try {
 
   for (const test of [
     { field: "name", mutate: config => { delete config.name } },
+    { field: "phone", mutate: config => { config.phone = "invalid-phone" } },
+    { field: "profiles.0.url", mutate: config => { config.profiles = [{ name: "Invalid", url: "https://user:password@example.com" }] } },
     { field: "email", mutate: config => { config.email = "invalid-email" } },
     { field: "profiles.0.url", mutate: config => { config.profiles = [{ name: "Invalid", url: "javascript:alert(1)" }] } },
     { field: "work.0.startDate", mutate: config => { config.work[0].startDate = "2026-02-30" } },
@@ -198,7 +201,7 @@ try {
     name: shortConfig.name, title: shortConfig.title, summary: shortConfig.summary,
     birthDate: shortConfig.birthDate, portraitImage: shortConfig.portraitImage,
     bannerImage: shortConfig.bannerImage, qrCodeImage: shortConfig.qrCodeImage,
-    profiles: [], work: [], education: [], skills: [], certifications: [], awards: [], languages: [],
+    profiles: [], work: [], education: [], skills: [{ name: "Empty category", keywords: [] }], certifications: [], awards: [], languages: [],
     coverLetter: { paragraphs: [] },
   }
   await buildFixture(empty)
@@ -219,7 +222,7 @@ try {
     }
   })
   for (const name of ["resume.pdf", "resume-columns.pdf"]) {
-    await verifyPdf(await readFile(join(fixture, "dist", name)), resumeContent(empty), 1, `Empty-section fixture ${name}`)
+    await verifyPdf(await readFile(join(fixture, "dist", name)), resumeContent({ ...empty, skills: [] }), 1, `Empty-section fixture ${name}`)
   }
   console.log("PASS empty optional sections, omitted cover letter and excluded private fields")
 
@@ -233,11 +236,21 @@ try {
     await verifyNarrowView(url, browser)
     await verifyPrintFormats(url, browser, currentConfig, 2, "Current career profile", ["A4"])
   })
+  for (const [file, content, pages] of [
+    ["resume.pdf", resumeContent(currentConfig), 2],
+    ["resume-columns.pdf", resumeContent(currentConfig), 2],
+    ["cover-letter/cover-letter.pdf", [currentConfig.name, currentConfig.title, ...currentConfig.coverLetter.paragraphs], 1],
+  ]) {
+    await verifyPdf(await readFile(join(project, "dist", file)), content, pages, `Generated Letter ${file}`)
+  }
   console.log("All regression checks passed")
 } finally {
-  await browser?.close()
-  const target = await realpath(fixture)
-  assert.equal(dirname(target), project, "Unexpected regression fixture cleanup path")
-  assert.ok(target.startsWith(join(project, ".regression-")), "Unexpected regression fixture name")
-  await rm(target, { recursive: true, force: true })
+  try {
+    await browser?.close()
+  } finally {
+    const target = await realpath(fixture)
+    assert.equal(dirname(target), project, "Unexpected regression fixture cleanup path")
+    assert.ok(target.startsWith(join(project, ".regression-")), "Unexpected regression fixture name")
+    await rm(target, { recursive: true, force: true })
+  }
 }
