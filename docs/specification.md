@@ -50,7 +50,7 @@ Maintain a single YAML career profile and generate a shareable, static professio
 | coverLetter | Optional author-edited letter content described below |
 | birthDate, portraitImage, bannerImage, qrCodeImage | Legacy source fields excluded from the generated HTML and PDFs |
 
-The current profile has 79 skill entries across ten categories: Programming Languages, Frameworks & Libraries, Databases & Data Access, Software Development Skills, Testing & Quality Engineering, DevOps & CI/CD, Cloud & Infrastructure, Observability & Monitoring, Application Security and Technical Leadership. The renderer accepts arbitrary authored category names and keyword lists.
+The current profile has 87 skill entries across twelve categories: Core Strengths, Software Architecture & Design, Programming Languages, Frameworks & Libraries, Databases & Data Access, Software Development Practices, Cloud & Infrastructure, DevOps & CI/CD, Testing & Quality Engineering, Observability & Monitoring, Application Security and Technical Leadership. The ordering prioritizes senior and lead software engineering roles, with core strengths and architecture first. The renderer accepts arbitrary authored category names and keyword lists.
 
 ### Cover letter
 

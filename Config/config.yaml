@@ -139,6 +139,26 @@ certifications:
   - name: "MCTS SQL Server 2008 Development"
     issuer: "Microsoft"
 skills:
+  - name: "Core Strengths"
+    keywords:
+      - Enterprise System Design
+      - Legacy Application Modernization
+      - Cloud-Native Development
+      - Full-Stack Development
+      - Cross-Team Technical Leadership
+      - Engineering Delivery
+  - name: "Software Architecture & Design"
+    keywords:
+      - Vertical Slice Architecture
+      - Command Query Responsibility Segregation (CQRS)
+      - Event-Driven Architecture
+      - Distributed Systems
+      - Domain Modeling
+      - Microservices Architecture
+      - RESTful API Design (OpenAPI/Swagger)
+      - Transactional Outbox Pattern
+      - SOLID Principles
+      - Real-Time Application Development
   - name: "Programming Languages"
     keywords:
       - TypeScript
@@ -161,44 +181,30 @@ skills:
       - SignalR
       - Tailwind CSS
       - React Router
+      - Vite
   - name: "Databases & Data Access"
     keywords:
       - Microsoft SQL Server (MSSQL)
       - MySQL
       - Entity Framework Core
-      - Object-relational mapping (ORM)
+      - Object-Relational Mapping (ORM)
       - Redis
-  - name: "Software Development Skills"
+  - name: "Software Development Practices"
     keywords:
-      - Spec-driven development (SDD)
-      - AI-assisted development
-      - Software Architecture & Design — Vertical Slice Architecture / Command Query Responsibility Segregation (CQRS)
-      - Full-stack development
-      - API design and development
-      - Application modernization
-      - Healthcare interoperability (HL7)
-      - Application observability
-      - SOLID principles
-      - Event-Driven Architecture
-      - Real-time application development
-      - Transactional outbox pattern
-  - name: "Testing & Quality Engineering"
+      - Spec-Driven Development (SDD) & Technical Specification Design
+      - AI-Assisted Development
+      - Healthcare Interoperability (HL7)
+  - name: "Cloud & Infrastructure"
     keywords:
-      - Automated testing
-      - Behavior-driven development (BDD)
-      - JUnit 5
-      - Mockito
-      - REST Assured
-      - Jest / Vitest
-      - React Testing Library / Preact Testing Library
-      - Cucumber
-      - xUnit
-      - Playwright
-      - Integration testing
-      - End-to-end testing
+      - Oracle Cloud Infrastructure (OCI)
+      - Amazon Web Services (AWS)
+      - Amazon EKS
+      - Kubernetes
+      - Container Orchestration
+      - .NET Aspire
   - name: "DevOps & CI/CD"
     keywords:
-      - CI/CD
+      - CI/CD Pipeline Design
       - Docker
       - Terraform
       - Helm
@@ -207,36 +213,42 @@ skills:
       - OCI Build Service
       - GitOps
       - Infrastructure as Code (IaC)
-      - .NET Aspire
-      - Vite
-  - name: "Cloud & Infrastructure"
+  - name: "Testing & Quality Engineering"
     keywords:
-      - Oracle Cloud Infrastructure (OCI)
-      - Amazon Web Services (AWS)
-      - Amazon EKS
-      - Kubernetes
+      - Automated Testing
+      - Behavior-Driven Development (BDD)
+      - JUnit 5
+      - Mockito
+      - REST Assured
+      - Jest / Vitest
+      - React Testing Library / Preact Testing Library
+      - Cucumber
+      - xUnit
+      - Playwright
+      - Integration Testing
+      - End-to-End Testing
   - name: "Observability & Monitoring"
     keywords:
       - Grafana
       - New Relic
-      - Structured logging
+      - Structured Logging
       - OpenTelemetry
       - Prometheus
       - Serilog
   - name: "Application Security"
     keywords:
-      - Secure software development
-      - Vulnerability remediation
+      - Secure Coding Practices
+      - OWASP Top 10
+      - Vulnerability Remediation
       - Prisma Cloud
       - Fortify
       - OWASP ZAP
       - OAuth 2.0
-      - JSON Web Token (JWT) authentication
+      - JSON Web Token (JWT) Authentication
   - name: "Technical Leadership"
     keywords:
-      - Engineering team leadership
-      - Product roadmapping
-      - Cross-team technical collaboration
+      - Engineering Team Leadership
+      - Product Roadmapping
       - Mentoring
 # Edit this general draft for the position before publishing or sending.
 coverLetter:
