@@ -136,8 +136,15 @@ awards:
     awarder: "Cerner"
     summary: "Recognized for outstanding individual accomplishments, demonstrating Cerner's core values and delivering exceptional results."
 certifications:
-  - name: "MCTS SQL Server 2008 Development"
+  - name: "SOLID Principles of Design"
+    issuer: "O'Reilly"
+    date: "2023-11"
+  - name: "LFS458: Kubernetes Administration"
+    issuer: "The Linux Foundation"
+    date: "2023-10"
+  - name: "MCTS: SQL Server 2008 Development"
     issuer: "Microsoft"
+    date: "2011-11"
 skills:
   - name: "Core Strengths"
     keywords:
